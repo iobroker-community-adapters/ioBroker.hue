@@ -1,9 +1,22 @@
 {
   "common": {
     "name": "hue",
-    "version": "3.17.4",
+    "version": "3.17.5",
     "tier": 2,
     "news": {
+      "3.17.5": {
+        "en": "The port of the Hue bridge (`native.port`) is no longer listed by js-controller 8 as a port used by the instance (`common.declareUsedResources: false`)\nAdapter requires node.js >= 22.19.0 now",
+        "de": "JS-Controller 8 listet den Port der Hue-Bridge (`native.port`) nicht mehr als Instanz-Port auf (`common.declareUsedResources: false`)\nAdapter benötigt jetzt node.js >= 22.19.0",
+        "ru": "Порт моста Hue (`native.port`) больше не указан js-controller 8 как порт, используемый экземпляром (`Common.declareUsedResources: false`)\nТеперь для адаптера требуется файл node.js >= 22.19.0",
+        "pt": "A porta da ponte Hue (`native.port`) não é mais listada pelo js-controller 8 como a porta usada pela instância (`common.declareusedResources: false`)\nO adaptador exige node.js >= 22.19.0",
+        "nl": "De poort van de Hue-bridge (`native.port`) wordt door js-controller 8 niet langer vermeld als poort die door de instantie wordt gebruikt (`common.declareUsedResources: false`)\nVoor de adapter is nu node.js >= 22.19.0 nodig",
+        "fr": "Le port du pont Hue (« native.port ») n'est plus répertorié par js-controller 8 comme port utilisé par l'instance (« common.DeclarUsedResources : false »)\nAdapter nécessite node.js >= 22.19.0",
+        "it": "La porta del bridge Hue (`native.port`) non è più elencata da js-controller 8 come porta usata dall'istanza (`common.declareUsedResources: false`)\nAdapter richiede node.js >= 22.19.0 ora",
+        "es": "El puerto del puente Hue (`native.port`) ya no aparece en js-controller 8 como puerto utilizado por la instancia (`common.declareUsedResources: false`)\nEl adaptador ahora necesita node.js >= 22.19.0",
+        "pl": "Port mostu Hue (`native.port`) nie jest już wymieniany przez js-controller 8 jako port używany przez instancję (`common.declareUsedResources: false ')\nAdapter wymaga teraz node.js >= 22.19.0",
+        "uk": "Порт мосту Hue (`native.port`) більше не вказано js-контролером 8 як порт, який використовується екземпляром (`common.declareusedResources: false`)\nАдаптер вимагає node.js >= 22.19.0 зараз",
+        "zh-cn": "js-controller 8 不再将 Hue 桥接的端口（`native.port`）列为实例使用的端口（`common.DeclareUsedResources': false）\n适配器现在需要 node.js >= 22.19.0"
+      },
       "3.17.4": {
         "en": "support to install from github has been dropped",
         "de": "Installation über Github wird nicht mehr unterstützt",
@@ -81,19 +94,6 @@
         "pl": "dodane stany manipulacji czujników kontaktowych",
         "uk": "додано стани тампера для контактних датчиків",
         "zh-cn": "接触传感器添加的篡改状态"
-      },
-      "3.15.0": {
-        "en": "added support for contact sensors",
-        "de": "unterstützung für kontaktsensoren",
-        "ru": "добавлена поддержка контактных датчиков",
-        "pt": "suporte adicional para sensores de contato",
-        "nl": "extra ondersteuning voor contactsensoren",
-        "fr": "un support supplémentaire pour les capteurs de contact",
-        "it": "supporto aggiunto per sensori di contatto",
-        "es": "soporte añadido para sensores de contacto",
-        "pl": "dodane wsparcie dla czujników kontaktowych",
-        "uk": "додано підтримку датчиків контакту",
-        "zh-cn": "为接触传感器添加支持"
       }
     },
     "titleLang": {

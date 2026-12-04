@@ -1,4 +1,7 @@
 # Older changes
+## 3.16.1 (2025-03-07)
+* (@foxriver76) fix if no tamper report is present on state creation
+
 ## 3.16.0 (2025-03-07)
 * (@foxriver76) added tamper states for contact sensors
 
