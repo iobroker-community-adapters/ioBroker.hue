@@ -135,6 +135,7 @@
     },
     "platform": "Javascript/Node.js",
     "mode": "daemon",
+    "declareUsedResources": false,
     "messagebox": true,
     "dependencies": [
       {

@@ -71,6 +71,7 @@ when controlled. In some cases, it may be desirable to have a controllable `anyO
 ## Changelog
 
 ### **WORK IN PROGRESS**
+- (@GermanBluefox) The port of the Hue bridge (`native.port`) is no longer listed by js-controller 8 as a port used by the instance (`common.declareUsedResources: false`)
 - (copilot) Adapter requires node.js >= 22.19.0 now
 <!--
 	Placeholder for the next version (at the beginning of the line):
