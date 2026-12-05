@@ -29,5 +29,7 @@
     "ignoreOsram": "ignore Osram",
     "link button not pressed": "link button not pressed",
     "polling_warning": "Opmerking: de adapter verzendt slechts 10 opdrachten in 1 seconde.",
-    "SSL": "SSL"
+    "SSL": "SSL",
+    "Options": "Opties",
+    "Device manager": "Apparaatbeheer"
 }

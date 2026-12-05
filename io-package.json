@@ -111,6 +111,9 @@
     "mode": "daemon",
     "declareUsedResources": false,
     "messagebox": true,
+    "supportedMessages": {
+      "deviceManager": true
+    },
     "dependencies": [
       {
         "js-controller": ">=6.0.11"
@@ -148,7 +151,7 @@
     "nogit": true,
     "globalDependencies": [
       {
-        "admin": ">=7.7.22"
+        "admin": ">=8.0.11"
       }
     ]
   },

@@ -30,6 +30,7 @@
   },
   "dependencies": {
     "@iobroker/adapter-core": "^3.4.3",
+    "@iobroker/dm-utils": "^3.2.2",
     "axios": "^1.22.0",
     "hue-push-client": "^1.0.5",
     "node-hue-api": "^4.0.11"
@@ -44,7 +45,7 @@
     "@iobroker/types": "^7.2.5",
     "@peter-murray/hue-bridge-model": "^2.1.1",
     "@tsconfig/node22": "^22.0.7",
-    "@types/node":"^22.20.7",
+    "@types/node": "^22.20.7",
     "ts-node": "^10.9.2",
     "typescript": "~6.0.3"
   },

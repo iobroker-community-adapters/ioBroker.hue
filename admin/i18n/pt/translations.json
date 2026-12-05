@@ -29,5 +29,7 @@
     "ignoreOsram": "ignore Osram",
     "link button not pressed": "link button not pressed",
     "polling_warning": "Aviso: O adaptador pode enviar apenas 10 comandos em 1 segundo.",
-    "SSL": "SSL"
+    "SSL": "SSL",
+    "Options": "Opções",
+    "Device manager": "Gestor de dispositivos"
 }

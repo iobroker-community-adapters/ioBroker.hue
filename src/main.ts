@@ -28,7 +28,8 @@ import type {
     ZoneData,
 } from './lib/v2/v2-client';
 import { HueV2Client } from './lib/v2/v2-client';
-import { MAX_CT, MIN_CT } from './lib/constants';
+import { MAX_CT, MIN_CT, SOFTWARE_SENSORS, SUPPORTED_SENSORS } from './lib/constants';
+import HueDeviceManagement from './lib/deviceManagement';
 
 interface PollSensor {
     /** Sensor id in Hue */
@@ -136,17 +137,6 @@ const pollGroups: PollLight[] = [];
 
 let noDevices: number;
 
-const SUPPORTED_SENSORS = [
-    'ZLLSwitch',
-    'ZGPSwitch',
-    'Daylight',
-    'ZLLTemperature',
-    'ZLLPresence',
-    'ZLLLightLevel',
-    'ZLLRelativeRotary',
-];
-const SOFTWARE_SENSORS = ['CLIPGenericStatus', 'CLIPGenericFlag'];
-
 class Hue extends utils.Adapter {
     /** Timeout for next polling */
     private pollingInterval?: ioBroker.Timeout;
@@ -165,6 +155,9 @@ class Hue extends utils.Adapter {
     /** Time to wait before between setting and polling group state */
     private GROUP_UPDATE_DELAY_MS = 150;
 
+    /** Lights, groups and sensors in the device manager. It answers the `dm:*` messages itself */
+    private readonly deviceManagement: HueDeviceManagement;
+
     constructor(options: Partial<utils.AdapterOptions> = {}) {
         super({ ...options, name: 'hue' });
 
@@ -172,6 +165,8 @@ class Hue extends utils.Adapter {
         this.on('stateChange', this.onStateChange.bind(this));
         this.on('message', this.onMessage.bind(this));
         this.on('unload', this.onUnload.bind(this));
+
+        this.deviceManagement = new HueDeviceManagement(this);
     }
 
     /**
@@ -476,6 +471,10 @@ class Hue extends utils.Adapter {
      * @param obj the received message
      */
     async onMessage(obj: ioBroker.Message): Promise<void> {
+        // the device manager answers these itself: an answer from here would reach the GUI first
+        if (obj?.command?.startsWith('dm:')) {
+            return;
+        }
         if (obj) {
             switch (obj.command) {
                 case 'browse': {

@@ -29,5 +29,7 @@
     "ignoreOsram": "игнорировать Osram",
     "link button not pressed": "Кнопка для соединения не нажата.",
     "polling_warning": "Примечание. Адаптер может отправлять только 10 команд за 1 секунду.",
-    "SSL": "SSL"
+    "SSL": "SSL",
+    "Options": "Параметры",
+    "Device manager": "Менеджер устройств"
 }
