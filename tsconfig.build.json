@@ -5,7 +5,9 @@
     "allowJs": false,
     "checkJs": false,
     "noEmit": false,
-    "declaration": true
+    "declaration": true,
+    "outDir": "./build/",
+    "rootDir": "./src"
   },
   "include": [
     "src/**/*.ts"

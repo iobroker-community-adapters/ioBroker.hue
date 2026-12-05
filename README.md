@@ -10,7 +10,7 @@
 [![Downloads](https://img.shields.io/npm/dm/iobroker.hue.svg)](https://www.npmjs.com/package/iobroker.hue)
 
 > [!IMPORTANT]
-> This adapter cannot be installed from github
+> This adapter cannot be installed from GitHub
 
 **This adapter uses the service [Sentry.io](https://sentry.io) to automatically report exceptions and code errors and new device schemas to me as the developer.** More details see below!
 
@@ -73,12 +73,16 @@ when controlled. In some cases, it may be desirable to have a controllable `anyO
 	Placeholder for the next version (at the beginning of the line):
 	### __WORK IN PROGRESS__
 -->
+### __WORK IN PROGRESS__
+- (@GermanBluefox) Errors while handling an update of the push connection are logged instead of being unhandled
+- (@GermanBluefox) Migrated to ESLint 9 and `@iobroker/eslint-config`, TypeScript 6 and the build script `tasks.ts` instead of gulp (#669)
+
 ### 3.17.5 (2026-12-04)
 - (@GermanBluefox) The port of the Hue bridge (`native.port`) is no longer listed by js-controller 8 as a port used by the instance (`common.declareUsedResources: false`)
 - (copilot) Adapter requires node.js >= 22.19.0 now
 
 ### 3.17.4 (2026-09-15))
-- (mcm1957) support to install from github has been dropped
+- (mcm1957) support to install from GitHub has been dropped
 
 ### 3.17.2 (2026-09-15)
 - (copilot) Fixed user creation not updating configuration field automatically- #776
@@ -101,7 +105,7 @@ when controlled. In some cases, it may be desirable to have a controllable `anyO
 
 ## License
 
-Apache 2.0
+Apache 2.0, see [LICENSE](LICENSE)
 
 
 Copyright (c) 2026 iobroker-community-adapters <iobroker-community-adapters@gmx.de>  

@@ -28,5 +28,6 @@
     "error finding bridge": "error finding bridge",
     "ignoreOsram": "ignore Osram",
     "link button not pressed": "link button not pressed",
-    "polling_warning": "Opmerking: de adapter verzendt slechts 10 opdrachten in 1 seconde."
+    "polling_warning": "Opmerking: de adapter verzendt slechts 10 opdrachten in 1 seconde.",
+    "SSL": "SSL"
 }

@@ -58,6 +58,7 @@ export function HelperRGBtoXY(Red: number, Green: number, Blue: number): { x: nu
 /**
  * Tests if the Px,Py resides within the Gamut for the model.
  * Otherwise, it will calculate the closest point on the Gamut.
+ *
  * @param Px - Range [0..1]
  * @param Py - Range [0..1]
  * @param Model - Modelname of the Light to Gamutcorrect Px, Py for
@@ -72,7 +73,7 @@ export function GamutXYforModel(Px: number, Py: number, Model: string): { x: num
     const gamuts = {
         a: ['LST001', 'LLC010', 'LLC011', 'LLC012', 'LLC006', 'LLC007', 'LLC013'],
         b: ['LCT001', 'LCT007', 'LCT002', 'LCT003', 'LLM001'],
-        c: ['LCT010', 'LCT014', 'LCT011', 'LLC020', 'LST002']
+        c: ['LCT010', 'LCT014', 'LCT011', 'LLC020', 'LST002'],
     };
 
     //http://www.developers.meethue.com/documentation/supported-lights
@@ -126,9 +127,8 @@ export function GamutXYforModel(Px: number, Py: number, Model: string): { x: num
         } else if (NormDot < 0.0) {
             // Outside Edge, Pick Vertice
             return { x: PBlue.x, y: PBlue.y }; // Start
-        } else {
-            return { x: PRed.x, y: PRed.y }; // End
         }
+        return { x: PRed.x, y: PRed.y }; // End
     } else if (BRG * PRG <= 0) {
         // Outside Red to Green
         NormDot = (VRP.x * VRG.x + VRP.y * VRG.y) / (VRG.x * VRG.x + VRG.y * VRG.y);
@@ -138,9 +138,8 @@ export function GamutXYforModel(Px: number, Py: number, Model: string): { x: num
         } else if (NormDot < 0.0) {
             // Outside Edge, Pick Vertice
             return { x: PRed.x, y: PRed.y }; // Start
-        } else {
-            return { x: PGreen.x, y: PGreen.y }; // End
         }
+        return { x: PGreen.x, y: PGreen.y }; // End
     } else if (RGB * PGB <= 0) {
         // Outside Green to Blue
         NormDot = (VGP.x * VGB.x + VGP.y * VGB.y) / (VGB.x * VGB.x + VGB.y * VGB.y);
@@ -150,9 +149,8 @@ export function GamutXYforModel(Px: number, Py: number, Model: string): { x: num
         } else if (NormDot < 0.0) {
             // Outside Edge, Pick Vertice
             return { x: PGreen.x, y: PGreen.y }; // Start
-        } else {
-            return { x: PBlue.x, y: PBlue.y }; // End
         }
+        return { x: PBlue.x, y: PBlue.y }; // End
     }
 }
 
@@ -189,8 +187,8 @@ export function RgbToHsv(Red: number, Green: number, Blue: number): { Ang: numbe
 /**
  * Converts XYB values to RGB
  *
- * @param x
- * @param y
+ * @param x x coordinate in the CIE color space
+ * @param y y coordinate in the CIE color space
  * @param Brightness Optional
  * @returns [Red, Green, Blue] - Ranges [0..1] [0..1] [0..1]
  */

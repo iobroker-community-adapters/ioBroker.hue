@@ -17,7 +17,7 @@
     },
     "port": {
       "type": "number",
-      "label": "Bridge Port",
+      "label": "Bridge port",
       "xs": 12,
       "sm": 4,
       "md": 2,
@@ -63,7 +63,7 @@
       "showProcess": true,
       "useNative": true,
       "timeout": 15000,
-      "help": "Instructions",
+      "help": "Instruction",
       "xs": 12,
       "sm": 12,
       "md": 4,
@@ -104,7 +104,7 @@
     },
     "useLegacyStructure": {
       "type": "checkbox",
-      "label": "Legacy structure",
+      "label": "\"Legacy\" structure",
       "xs": 12,
       "sm": 10,
       "md": 4,
@@ -140,7 +140,7 @@
     },
     "turnOnWithOthers": {
       "type": "checkbox",
-      "label": "Turn On with Others",
+      "label": "Turn on with others",
       "xs": 12,
       "sm": 10,
       "md": 4,

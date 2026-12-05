@@ -30,7 +30,7 @@
   },
   "dependencies": {
     "@iobroker/adapter-core": "^3.4.3",
-    "axios": "^1.7.9",
+    "axios": "^1.22.0",
     "hue-push-client": "^1.0.5",
     "node-hue-api": "^4.0.11"
   },
@@ -38,28 +38,21 @@
     "@alcalzone/release-script": "^5.2.1",
     "@alcalzone/release-script-plugin-iobroker": "^5.2.0",
     "@alcalzone/release-script-plugin-license": "^5.2.2",
-    "@alcalzone/release-script-plugin-manual-review": "^5.2.0",
     "@iobroker/adapter-dev": "^1.5.0",
+    "@iobroker/eslint-config": "^2.3.4",
     "@iobroker/testing": "^6.3.4",
     "@iobroker/types": "^7.2.5",
     "@peter-murray/hue-bridge-model": "^2.1.1",
-    "@tsconfig/node22": "^22.0.6",
-    "@typescript-eslint/eslint-plugin": "^6.21.0",
-    "@typescript-eslint/parser": "^6.21.0",
-    "chai": "^4.3.10",
-    "eslint": "^8.57.0",
-    "eslint-config-prettier": "^9.1.0",
-    "eslint-plugin-prettier": "^5.5.7",
-    "gulp": "^4.0.2",
-    "mocha": "^11.8.0",
-    "prettier": "^3.9.10",
+    "@tsconfig/node22": "^22.0.7",
+    "@types/node":"^22.20.7",
     "ts-node": "^10.9.2",
-    "typescript": "^5.9.3"
+    "typescript": "~6.0.3"
   },
   "scripts": {
-    "prebuild": "rimraf ./build",
     "build:ts": "tsc -p tsconfig.build.json",
-    "build": "npm run build:ts",
+    "build": "node tasks.ts",
+    "0-clean": "node tasks.ts --0-clean",
+    "1-backend": "node tasks.ts --1-backend",
     "test:package": "mocha -r ts-node/register test/packageFiles.ts --exit",
     "test:integration": "mocha -r ts-node/register test/integrationAdapter.ts --exit",
     "test": "mocha -r ts-node/register test/*.ts --exit",
@@ -69,6 +62,8 @@
     "release-patch": "release-script patch --yes",
     "release-minor": "release-script minor --yes",
     "release-major": "release-script major --yes",
+    "update-packages": "npx npm-check-updates -u",
+    "npm": "npm install",
     "translate": "translate-adapter"
   },
   "bugs": {

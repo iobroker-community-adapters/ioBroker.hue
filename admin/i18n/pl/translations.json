@@ -28,5 +28,6 @@
     "error finding bridge": "error finding bridge",
     "ignoreOsram": "ignore Osram",
     "link button not pressed": "link button not pressed",
-    "polling_warning": "Uwaga: Adapter może wysłać tylko 10 poleceń w ciągu 1 sekundy."
+    "polling_warning": "Uwaga: Adapter może wysłać tylko 10 poleceń w ciągu 1 sekundy.",
+    "SSL": "SSL"
 }

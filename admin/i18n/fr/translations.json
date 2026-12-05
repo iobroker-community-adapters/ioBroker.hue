@@ -28,5 +28,6 @@
     "error finding bridge": "error finding bridge",
     "ignoreOsram": "ignore Osram",
     "link button not pressed": "link button not pressed",
-    "polling_warning": "Avis: L'adaptateur peut envoyer seulement 10 commandes en 1 seconde."
+    "polling_warning": "Avis: L'adaptateur peut envoyer seulement 10 commandes en 1 seconde.",
+    "SSL": "SSL"
 }

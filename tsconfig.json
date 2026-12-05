@@ -13,10 +13,12 @@
 
     "skipLibCheck": true, // Don't report errors in 3rd party definitions
     "noEmitOnError": true,
-    "outDir": "./build/",
+    // TypeScript 6 wants it explicitly, as soon as anything (ts-node, tsconfig.build.json) sets an outDir
+    "rootDir": ".",
     "removeComments": false,
-    "module": "commonjs",
-    "moduleResolution": "node",
+    // the package has no "type": "module", so Node16 still compiles to CommonJS
+    "module": "Node16",
+    "moduleResolution": "Node16",
     "esModuleInterop": true,
     // this is necessary for the automatic typing of the adapter config
     "resolveJsonModule": true,
@@ -43,7 +45,8 @@
     "src/**/*.ts",
     "admin/**/*.ts",
     "admin/**/*.tsx",
-    "test/**/*.ts"
+    "test/**/*.ts",
+    "tasks.ts"
   ],
   "exclude": [
     "build/**",

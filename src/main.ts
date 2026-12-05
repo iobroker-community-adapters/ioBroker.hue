@@ -1,6 +1,6 @@
 /**
  *
- *      ioBroker Philips Hue Bridge Adapter 
+ *      ioBroker Philips Hue Bridge Adapter
  *
  *      Copyright (c) 2017-2023 Bluefox <dogafox@gmail.com>
  *      Copyright (c) 2014-2016 hobbyquaker
@@ -11,23 +11,23 @@ import { v3 } from 'node-hue-api';
 import * as utils from '@iobroker/adapter-core';
 import * as hueHelper from './lib/hueHelper';
 import * as tools from './lib/tools';
-import Api from 'node-hue-api/lib/api/Api';
+import type Api from 'node-hue-api/lib/api/Api';
 import GroupState from 'node-hue-api/lib/model/lightstate/GroupState';
 import HuePushClient from 'hue-push-client';
-import {
+import type {
     BatteryState,
     ContactReport,
     ContactSensorData,
     HueUuid,
-    HueV2Client,
     Resource,
     Response,
     RoomData,
     SmartSceneData,
     TamperReport,
     TamperState,
-    ZoneData
+    ZoneData,
 } from './lib/v2/v2-client';
+import { HueV2Client } from './lib/v2/v2-client';
 import { MAX_CT, MIN_CT } from './lib/constants';
 
 interface PollSensor {
@@ -74,8 +74,7 @@ interface BridgeUpdate {
         | 'contact'
         | 'tamper';
     /** if a type is motion */
-    motion?: { motion: boolean; motion_report: { changed: string; motion: boolean }; motion_valid: boolean };
-    /** if type entertainment_configuration */
+    motion?: { motion: boolean; motion_report: { changed: string; motion: boolean }; motion_valid: boolean };    /** if type entertainment_configuration */
     active_streamer?: { rid: 'fa2b6425-206c-40b0-82bc-2fd85d5422d0'; rtype: 'auth_v1' };
     /** if type is contact */
     contact_report?: ContactReport;
@@ -141,7 +140,7 @@ const SUPPORTED_SENSORS = [
     'ZLLTemperature',
     'ZLLPresence',
     'ZLLLightLevel',
-    'ZLLRelativeRotary'
+    'ZLLRelativeRotary',
 ];
 const SOFTWARE_SENSORS = ['CLIPGenericStatus', 'CLIPGenericFlag'];
 
@@ -213,7 +212,7 @@ class Hue extends utils.Adapter {
         }
 
         if (this.config.polling) {
-            this.poll();
+            this.poll().catch((e: any) => this.log.error(`Could not poll: ${e.message}`));
         }
     }
 
@@ -225,7 +224,7 @@ class Hue extends utils.Adapter {
 
         const res = await this.getObjectViewAsync('system', 'state', {
             startkey: this.namespace,
-            endkey: `${this.namespace}\u9999`
+            endkey: `${this.namespace}\u9999`,
         });
 
         for (const row of res.rows) {
@@ -236,7 +235,7 @@ class Hue extends utils.Adapter {
             const contactData = row.value.native.data as ContactSensorData;
             const contactSensorId = contactData.id;
             const sensorExistsInBridge = contactSensors.data.some(
-                contactSensor => contactSensor.id === contactSensorId
+                contactSensor => contactSensor.id === contactSensorId,
             );
 
             if (!sensorExistsInBridge) {
@@ -254,11 +253,11 @@ class Hue extends utils.Adapter {
             await this.extendObjectAsync(deviceId, {
                 type: 'device',
                 common: {
-                    name: deviceData.metadata.name
+                    name: deviceData.metadata.name,
                 },
                 native: {
-                    data: deviceData
-                }
+                    data: deviceData,
+                },
             });
 
             await this.extendObjectAsync(`${deviceId}.${contactSensor.id}`, {
@@ -268,17 +267,17 @@ class Hue extends utils.Adapter {
                     type: 'boolean',
                     role: 'sensor.contact',
                     write: false,
-                    read: true
+                    read: true,
                 },
                 native: {
-                    data: contactSensor
-                }
+                    data: contactSensor,
+                },
             });
 
             await this.setStateAsync(
                 `${deviceId}.${contactSensor.id}`,
                 this.contactToStateVal(contactSensor.contact_report.state),
-                true
+                true,
             );
 
             for (const service of deviceData.services) {
@@ -306,11 +305,11 @@ class Hue extends utils.Adapter {
                     role: 'value.battery',
                     write: false,
                     read: true,
-                    unit: '%'
+                    unit: '%',
                 },
                 native: {
-                    data: devicePowerData
-                }
+                    data: devicePowerData,
+                },
             });
 
             await this.setStateAsync(`${deviceId}.${resource.rid}`, devicePowerData.power_state.battery_level, true);
@@ -329,18 +328,18 @@ class Hue extends utils.Adapter {
                     role: 'sensor.alarm',
                     write: false,
                     read: true,
-                    def: false
+                    def: false,
                 },
                 native: {
-                    data: tamperData
-                }
+                    data: tamperData,
+                },
             });
 
             if (tamperData.tamper_reports.length > 0) {
                 await this.setStateAsync(
                     `${deviceId}.${resource.rid}`,
                     this.tamperToStateVal(tamperData.tamper_reports[0].state),
-                    true
+                    true,
                 );
             }
             return;
@@ -374,7 +373,7 @@ class Hue extends utils.Adapter {
         const scenesData = await this.clientV2.getSmartScenes();
         const res = await this.getObjectViewAsync('system', 'state', {
             startkey: this.namespace,
-            endkey: `${this.namespace}\u9999`
+            endkey: `${this.namespace}\u9999`,
         });
 
         for (const row of res.rows) {
@@ -393,7 +392,7 @@ class Hue extends utils.Adapter {
                 // check if group is now empty
                 const res = await this.getObjectViewAsync('system', 'state', {
                     startkey: `${this.namespace}.${groupUuid}.`,
-                    endkey: `${this.namespace}.${groupUuid}.\u9999`
+                    endkey: `${this.namespace}.${groupUuid}.\u9999`,
                 });
 
                 if (res.rows.length === 0) {
@@ -417,11 +416,11 @@ class Hue extends utils.Adapter {
             await this.extendObjectAsync(groupUuid, {
                 type: 'channel',
                 common: {
-                    name: groupOrZoneData.data[0].metadata.name
+                    name: groupOrZoneData.data[0].metadata.name,
                 },
                 native: {
-                    data: groupOrZoneData.data
-                }
+                    data: groupOrZoneData.data,
+                },
             });
 
             await this.extendObjectAsync(`${groupUuid}.${sceneData.id}`, {
@@ -431,18 +430,19 @@ class Hue extends utils.Adapter {
                     type: 'boolean',
                     role: 'switch',
                     write: true,
-                    read: true
+                    read: true,
                 },
                 native: {
-                    data: sceneData
-                }
+                    data: sceneData,
+                },
             });
         }
     }
 
     /**
      * Is called when adapter shuts down - callback has to be called under any circumstances!
-     * @param callback
+     *
+     * @param callback to be called when the adapter has finished shutting down
      */
     async onUnload(callback: () => void): Promise<void> {
         try {
@@ -491,7 +491,7 @@ class Hue extends utils.Adapter {
                                 obj.from,
                                 obj.command,
                                 { native: { user: res.message }, saveConfig: true },
-                                obj.callback
+                                obj.callback,
                             );
                         } else if (res.error === 403) {
                             this.sendTo(obj.from, obj.command, { error: 'Not open' }, obj.callback);
@@ -513,8 +513,9 @@ class Hue extends utils.Adapter {
 
     /**
      * Is called if a subscribed state changes
-     * @param id
-     * @param state
+     *
+     * @param id the full id of the changed state
+     * @param state the new state or null if the state was deleted
      */
     async onStateChange(id: string, state: ioBroker.State | null | undefined): Promise<void> {
         if (!id || !state || state.ack) {
@@ -538,14 +539,14 @@ class Hue extends utils.Adapter {
                 const uuid = stateObj.native.data.id;
 
                 if (state.val) {
-                    this.log.info(`Start smart scene "${stateObj.common.name}"`);
+                    this.log.info(`Start smart scene "${tools.getName(stateObj.common.name)}"`);
                     await this.clientV2.startSmartScene(uuid);
                 } else {
-                    this.log.info(`Stop smart scene "${stateObj.common.name}"`);
+                    this.log.info(`Stop smart scene "${tools.getName(stateObj.common.name)}"`);
                     await this.clientV2.stopSmartScene(uuid);
                 }
             } catch (e: any) {
-                this.log.error(`Could not start smart scene "${stateObj.common.name}": ${e.message}`);
+                this.log.error(`Could not start smart scene "${tools.getName(stateObj.common.name)}": ${e.message}`);
             }
 
             return;
@@ -564,7 +565,7 @@ class Hue extends utils.Adapter {
 
                 await this.api.groups.setGroupState(0, groupState);
 
-                this.log.info(`Started scene: ${stateObj.common.name}`);
+                this.log.info(`Started scene: ${tools.getName(stateObj.common.name)}`);
             } catch (e: any) {
                 this.log.error(`Could not start scene: ${e.message || e}`);
             }
@@ -607,7 +608,7 @@ class Hue extends utils.Adapter {
                     this.log.debug(`Changed ${dp} of sensor ${channelObj.native.id} to ${state.val}`);
                 } else {
                     this.log.warn(
-                        `Changed ${dp} of sensor ${channelObj.native.id} to ${state.val} - currently not supported`
+                        `Changed ${dp} of sensor ${channelObj.native.id} to ${state.val} - currently not supported`,
                     );
                 }
             } catch (e: any) {
@@ -674,6 +675,7 @@ class Hue extends utils.Adapter {
 
         /**
          * Sets the light states and all light states according to the current state values
+         *
          * @param idState - state id
          * @param prefill - prefill requires ack of state to be true else it returns immediately
          */
@@ -790,7 +792,7 @@ class Hue extends utils.Adapter {
                     // if no id could be obtained, try the global scene-tree
                     if (sceneObj === null) {
                         sceneObj = await this.getObjectAsync(
-                            `${this.namespace}.lightScenes.scene_${commands.scene.toLowerCase()}`
+                            `${this.namespace}.lightScenes.scene_${commands.scene.toLowerCase()}`,
                         );
                     }
 
@@ -852,7 +854,7 @@ class Hue extends utils.Adapter {
                 ls.b / 255,
                 Object.prototype.hasOwnProperty.call(channelObj.native, 'modelid')
                     ? channelObj.native.modelid.trim()
-                    : 'default'
+                    : 'default',
             );
             ls.bri = xyb.b;
             ls.xy = `${xyb.x},${xyb.y}`;
@@ -871,7 +873,7 @@ class Hue extends utils.Adapter {
             lightState = lightState.bri(bri);
             finalLS.bri = bri;
             // if nativeTurnOnOffBehaviour -> only turn a group on if no lamp is on yet on brightness change
-            if (!this.config.nativeTurnOffBehaviour || !alls['anyOn']) {
+            if (!this.config.nativeTurnOffBehaviour || !alls.anyOn) {
                 finalLS.on = true;
                 lightState = lightState.on(true);
             }
@@ -897,7 +899,7 @@ class Hue extends utils.Adapter {
                 xy.y,
                 Object.prototype.hasOwnProperty.call(channelObj.native, 'modelid')
                     ? channelObj.native.modelid.trim()
-                    : 'default'
+                    : 'default',
             );
             if (!xy) {
                 this.log.error(`Invalid "xy" value "${state.val}" for id "${id}"`);
@@ -1056,7 +1058,7 @@ class Hue extends utils.Adapter {
                     lightState = lightState.on(false);
                     finalLS.on = false;
                 } else {
-                    this.setState([id, 'bri'].join('.'), { val: 0, ack: false });
+                    await this.setStateAsync([id, 'bri'].join('.'), { val: 0, ack: false });
                     return;
                 }
             } else {
@@ -1102,23 +1104,25 @@ class Hue extends utils.Adapter {
 
         if (!this.config.ignoreGroups && /(LightGroup)|(Room)|(Zone)|(Entertainment)/g.test(channelObj.common.role)) {
             // log final changes / states
-            this.log.debug(`final lightState for ${channelObj.common.name}:${JSON.stringify(finalLS)}`);
+            this.log.debug(`final lightState for ${tools.getName(channelObj.common.name)}:${JSON.stringify(finalLS)}`);
             try {
                 await this.api.groups.setGroupState(groupIds[id], lightState);
                 await this.delay(this.GROUP_UPDATE_DELAY_MS);
                 await this.updateGroupState({
                     id: groupIds[id],
-                    name: channelObj._id.substring(this.namespace.length + 1)
+                    name: channelObj._id.substring(this.namespace.length + 1),
                 });
                 this.log.debug(`updated group state (${groupIds[id]}) after change`);
             } catch (e: any) {
-                this.log.error(`Could not set GroupState of ${channelObj.common.name}: ${e.message}`);
+                this.log.error(`Could not set GroupState of ${tools.getName(channelObj.common.name)}: ${e.message}`);
             }
         } else if (channelObj.common.role === 'switch') {
             if (Object.prototype.hasOwnProperty.call(finalLS, 'on')) {
                 finalLS = { on: finalLS.on };
                 // log final changes / states
-                this.log.debug(`final lightState for ${channelObj.common.name}:${JSON.stringify(finalLS)}`);
+                this.log.debug(
+                    `final lightState for ${tools.getName(channelObj.common.name)}:${JSON.stringify(finalLS)}`,
+                );
 
                 lightState = new v3.lightStates.LightState();
                 lightState.on(finalLS.on);
@@ -1126,28 +1130,30 @@ class Hue extends utils.Adapter {
                     await this.api.lights.setLightState(channelIds[id], lightState);
                     await this.updateLightState({
                         id: channelIds[id],
-                        name: channelObj._id.substring(this.namespace.length + 1)
+                        name: channelObj._id.substring(this.namespace.length + 1),
                     });
                     this.log.debug(`updated LightState (${channelIds[id]}) after change`);
                 } catch (e: any) {
-                    this.log.error(`Could not set LightState of ${channelObj.common.name}: ${e.message}`);
+                    this.log.error(
+                        `Could not set LightState of ${tools.getName(channelObj.common.name)}: ${e.message}`,
+                    );
                 }
             } else {
                 this.log.warn('invalid switch operation');
             }
         } else {
             // log final changes / states
-            this.log.debug(`final lightState for ${channelObj.common.name}:${JSON.stringify(finalLS)}`);
+            this.log.debug(`final lightState for ${tools.getName(channelObj.common.name)}:${JSON.stringify(finalLS)}`);
 
             try {
                 await this.api.lights.setLightState(channelIds[id], lightState);
                 await this.updateLightState({
                     id: channelIds[id],
-                    name: channelObj._id.substring(this.namespace.length + 1)
+                    name: channelObj._id.substring(this.namespace.length + 1),
                 });
                 this.log.debug(`updated LightState (${channelIds[id]}) after change`);
             } catch (e: any) {
-                this.log.error(`Could not set LightState of ${channelObj.common.name}: ${e.message}`);
+                this.log.error(`Could not set LightState of ${tools.getName(channelObj.common.name)}: ${e.message}`);
             }
         }
     }
@@ -1191,7 +1197,7 @@ class Hue extends utils.Adapter {
 
         const ipsWithLabels = ips.map(ip => ({
             value: ip,
-            label: ip
+            label: ip,
         }));
 
         return ipsWithLabels;
@@ -1223,7 +1229,7 @@ class Hue extends utils.Adapter {
             // because it seems to be a circular structure sometimes
             return {
                 error: e.getHueErrorType ? e.getHueErrorType() : -1,
-                message: e.getHueErrorMessage ? e.getHueErrorMessage() : e.message
+                message: e.getHueErrorMessage ? e.getHueErrorMessage() : e.message,
             };
         }
     }
@@ -1241,15 +1247,15 @@ class Hue extends utils.Adapter {
             let result: Record<string, any> = await this.api.groups.getGroup(group.id);
             const states: Record<string, any> = {};
 
-            result = result['_data'];
+            result = result._data;
 
             for (const stateA of Object.keys(result.action)) {
                 states[stateA] = result.action[stateA];
             }
 
             // add the anyOn State
-            states.anyOn = result.state['any_on'];
-            states.allOn = result.state['all_on'];
+            states.anyOn = result.state.any_on;
+            states.allOn = result.state.all_on;
 
             if (states.reachable === false && states.bri !== undefined) {
                 states.bri = 0;
@@ -1322,7 +1328,7 @@ class Hue extends utils.Adapter {
             let result = await this.api.lights.getLight(parseInt(light.id));
             const states: Record<string, any> = {};
 
-            result = result['_data'];
+            result = result._data;
 
             if (result.swupdate && result.swupdate.state) {
                 values.push({ id: `${this.namespace}.${light.name}.updateable`, val: result.swupdate.state });
@@ -1412,7 +1418,9 @@ class Hue extends utils.Adapter {
 
                 for (const timestepData of data) {
                     for (const entry of timestepData.data) {
-                        this.handleUpdate(entry);
+                        this.handleUpdate(entry).catch((e: any) =>
+                            this.log.error(`Could not handle push connection update: ${e.message}`),
+                        );
                     }
                 }
             } catch (e: any) {
@@ -1511,7 +1519,7 @@ class Hue extends utils.Adapter {
             await this.setStateAsync(
                 `${channelName}.buttonevent`,
                 this.transformButtonEvent({ event: update.button.button_report.event, id: update.id }),
-                true
+                true,
             );
         }
 
@@ -1520,7 +1528,7 @@ class Hue extends utils.Adapter {
             await this.setStateAsync(
                 `${channelName}.rotaryevent`,
                 update.relative_rotary.rotary_report.action === 'start' ? 1 : 2,
-                true
+                true,
             );
         }
     }
@@ -1529,6 +1537,8 @@ class Hue extends utils.Adapter {
      * Transform button event from push api to poll api code
      *
      * @param options update related information like an event type and uuid
+     * @param options.event the type of the button event
+     * @param options.id the uuid of the button
      */
     transformButtonEvent(options: { event: ButtonEventType; id: string }): number {
         const { event, id } = options;
@@ -1556,7 +1566,7 @@ class Hue extends utils.Adapter {
             await this.setStateAsync(
                 `${channelName}.bri`,
                 hueHelper.levelToBrightness(update.dimming.brightness),
-                true
+                true,
             );
         }
 
@@ -1564,7 +1574,7 @@ class Hue extends utils.Adapter {
             await this.setStateAsync(
                 `${channelName}.ct`,
                 hueHelper.miredToKelvin(update.color_temperature.mirek!),
-                true
+                true,
             );
         }
 
@@ -1596,9 +1606,10 @@ class Hue extends utils.Adapter {
         await this.setStateAsync(`${channelName}.g`, Math.round(Green * 254), true);
         await this.setStateAsync(`${channelName}.b`, Math.round(Blue * 254), true);
 
-        /** TODO: this converts to wrong HS values
+        /**
+         TODO: this converts to wrong HS values
         const { Ang, Sat } = hueHelper.RgbToHsv(Red, Green, Blue);
-
+         
         this.setState(`${channelName}.hue`, Math.round(Ang), true);
         this.setState(`${channelName}.sat`, Math.round(Sat * 254), true);
          */
@@ -1676,7 +1687,7 @@ class Hue extends utils.Adapter {
             await this.setStateAsync(
                 `${channelName}.bri`,
                 hueHelper.levelToBrightness(update.dimming.brightness),
-                true
+                true,
             );
         }
 
@@ -1749,7 +1760,7 @@ class Hue extends utils.Adapter {
             this.log.warn(`Could not get configuration from HUE bridge (${this.config.bridge}:${this.config.port})`);
             this.reconnectTimeout = this.setTimeout(() => {
                 this.reconnectTimeout = undefined;
-                this.connect();
+                this.connect().catch((e: any) => this.log.error(`Could not connect: ${e.message}`));
             }, 5_000);
             return;
         }
@@ -1757,7 +1768,7 @@ class Hue extends utils.Adapter {
         // even if useLegacyStructure is false, we check if the structure exists to not create chaos
         if (!this.config.useLegacyStructure) {
             const legacyObj = await this.getObjectAsync(
-                `${this.namespace}.${config.config.name.replace(/[\s.]/g, '_')}`
+                `${this.namespace}.${config.config.name.replace(/[\s.]/g, '_')}`,
             );
             if (legacyObj) {
                 this.config.useLegacyStructure = true;
@@ -1803,19 +1814,19 @@ class Hue extends utils.Adapter {
                         this.log.error(
                             `channel "${channelName.replace(
                                 /\s/g,
-                                '_'
+                                '_',
                             )}" already exists, could not use "${newChannelName.replace(
                                 /\s/g,
-                                '_'
-                            )}" as well, skipping sensor ${sid}`
+                                '_',
+                            )}" as well, skipping sensor ${sid}`,
                         );
                         continue;
                     } else {
                         this.log.warn(
                             `channel "${channelName.replace(
                                 /\s/g,
-                                '_'
-                            )}" already exists, using "${newChannelName.replace(/\s/g, '_')}" for sensor ${sid}`
+                                '_',
+                            )}" already exists, using "${newChannelName.replace(/\s/g, '_')}" for sensor ${sid}`,
                         );
                         channelName = newChannelName;
                     }
@@ -1839,11 +1850,11 @@ class Hue extends utils.Adapter {
                             name: objId,
                             read: true,
                             write: true,
-                            role: 'state'
+                            role: 'state',
                         },
                         native: {
-                            id: sid
-                        }
+                            id: sid,
+                        },
                     };
 
                     let value = sensorCopy[state];
@@ -1935,15 +1946,15 @@ class Hue extends utils.Adapter {
                     type: 'channel',
                     common: {
                         name: channelName,
-                        role: sensor.type
+                        role: sensor.type,
                     },
                     native: {
                         id: sid,
                         type: sensor.type,
                         name: sensor.name,
                         modelid: sensor.modelid,
-                        swversion: sensor.swversion
-                    }
+                        swversion: sensor.swversion,
+                    },
                 });
             }
         }
@@ -1977,19 +1988,19 @@ class Hue extends utils.Adapter {
                     this.log.error(
                         `channel "${channelName.replace(
                             /\s/g,
-                            '_'
+                            '_',
                         )}" already exists, could not use "${newChannelName.replace(
                             /\s/g,
-                            '_'
-                        )}" as well, skipping light ${lid}`
+                            '_',
+                        )}" as well, skipping light ${lid}`,
                     );
                     continue;
                 } else {
                     this.log.warn(
                         `channel "${channelName.replace(/\s/g, '_')}" already exists, using "${newChannelName.replace(
                             /\s/g,
-                            '_'
-                        )}" for light ${lid}`
+                            '_',
+                        )}" for light ${lid}`,
                     );
                     channelName = newChannelName;
                 }
@@ -2023,11 +2034,11 @@ class Hue extends utils.Adapter {
                         write: false,
                         type: 'string',
                         role: 'indicator.update',
-                        def: light.swupdate.state
+                        def: light.swupdate.state,
                     },
                     native: {
-                        id: lid
-                    }
+                        id: lid,
+                    },
                 };
                 objs.push(lobj);
             }
@@ -2044,11 +2055,11 @@ class Hue extends utils.Adapter {
                         name: objId,
                         read: true,
                         write: true,
-                        role: 'state'
+                        role: 'state',
                     },
                     native: {
-                        id: lid
-                    }
+                        id: lid,
+                    },
                 };
 
                 switch (state) {
@@ -2192,7 +2203,7 @@ class Hue extends utils.Adapter {
                 type: 'channel',
                 common: {
                     name: channelName,
-                    role: role
+                    role: role,
                 },
                 native: {
                     id: lid,
@@ -2200,8 +2211,8 @@ class Hue extends utils.Adapter {
                     name: light.name,
                     modelid: light.modelid,
                     swversion: light.swversion,
-                    pointsymbol: light.pointsymbol
-                }
+                    pointsymbol: light.pointsymbol,
+                },
             });
         }
 
@@ -2229,8 +2240,8 @@ class Hue extends utils.Adapter {
                     hue: 0,
                     on: false,
                     sat: 0,
-                    xy: '0,0'
-                }
+                    xy: '0,0',
+                },
             };
 
             const groupsArr = Object.keys(groups);
@@ -2260,19 +2271,19 @@ class Hue extends utils.Adapter {
                         this.log.error(
                             `channel "${groupName.replace(
                                 /\s/g,
-                                '_'
+                                '_',
                             )}" already exists, could not use "${newGroupName.replace(
                                 /\s/g,
-                                '_'
-                            )}" as well, skipping group ${gid}`
+                                '_',
+                            )}" as well, skipping group ${gid}`,
                         );
                         continue;
                     } else {
                         this.log.warn(
                             `channel "${groupName.replace(/\s/g, '_')}" already exists, using "${newGroupName.replace(
                                 /\s/g,
-                                '_'
-                            )}" for group ${gid}`
+                                '_',
+                            )}" for group ${gid}`,
                         );
                         groupName = newGroupName;
                     }
@@ -2299,14 +2310,14 @@ class Hue extends utils.Adapter {
                             name: gobjId,
                             read: true,
                             write: true,
-                            role: 'state'
+                            role: 'state',
                         },
                         native: {
-                            id: gid
-                        }
+                            id: gid,
+                        },
                     };
                     if (tools.isObject(group.action[action])) {
-                        group.action[action] = group.action[action].toString();
+                        group.action[action] = JSON.stringify(group.action[action]);
                     }
 
                     switch (action) {
@@ -2425,9 +2436,9 @@ class Hue extends utils.Adapter {
                         role: 'indicator.switch',
                         read: true,
                         write: true,
-                        def: gid !== '0' ? group.state['any_on'] : false
+                        def: gid !== '0' ? group.state.any_on : false,
                     },
-                    native: {}
+                    native: {},
                 });
 
                 // Create allOn state
@@ -2440,9 +2451,9 @@ class Hue extends utils.Adapter {
                         role: 'indicator.switch',
                         read: true,
                         write: true,
-                        def: gid !== '0' ? group.state['all_on'] : false
+                        def: gid !== '0' ? group.state.all_on : false,
                     },
-                    native: {}
+                    native: {},
                 });
 
                 // Create entertainment states
@@ -2456,9 +2467,9 @@ class Hue extends utils.Adapter {
                             role: 'indicator',
                             read: true,
                             write: false,
-                            def: group.class
+                            def: group.class,
                         },
-                        native: {}
+                        native: {},
                     });
                 }
 
@@ -2472,9 +2483,9 @@ class Hue extends utils.Adapter {
                             role: 'indicator',
                             read: true,
                             write: true,
-                            def: group.stream.active
+                            def: group.stream.active,
                         },
-                        native: {}
+                        native: {},
                     });
                 }
 
@@ -2483,14 +2494,14 @@ class Hue extends utils.Adapter {
                     type: 'channel',
                     common: {
                         name: groupName,
-                        role: group.type
+                        role: group.type,
                     },
                     native: {
                         id: gid,
                         type: group.type,
                         name: group.name,
-                        lights: group.lights
-                    }
+                        lights: group.lights,
+                    },
                 });
             }
             this.log.info(`created/updated ${pollGroups.length} groups channels`);
@@ -2531,12 +2542,12 @@ class Hue extends utils.Adapter {
                                 role: 'button',
                                 type: 'boolean',
                                 read: false,
-                                write: true
+                                write: true,
                             },
                             native: {
                                 id: sceneId,
-                                group: scene.group
-                            }
+                                group: scene.group,
+                            },
                         });
                         sceneCounter++;
                     } else {
@@ -2545,9 +2556,9 @@ class Hue extends utils.Adapter {
                                 _id: `${sceneNamespace}.lightScenes`,
                                 type: 'channel',
                                 common: {
-                                    name: 'Light scenes'
+                                    name: 'Light scenes',
                                 },
-                                native: {}
+                                native: {},
                             });
                             sceneChannelCreated = true;
                         }
@@ -2564,11 +2575,11 @@ class Hue extends utils.Adapter {
                                 role: 'button',
                                 type: 'boolean',
                                 read: false,
-                                write: true
+                                write: true,
                             },
                             native: {
-                                id: sceneId
-                            }
+                                id: sceneId,
+                            },
                         });
                         sceneCounter++;
                     } // edElse
@@ -2587,9 +2598,9 @@ class Hue extends utils.Adapter {
                 : this.namespace,
             type: 'device',
             common: {
-                name: config.config.name
+                name: config.config.name,
             },
-            native: config.config
+            native: config.config,
         });
 
         await this.syncObjects(objs);
@@ -2601,7 +2612,7 @@ class Hue extends utils.Adapter {
      * @param objs objects which will be created
      */
     async syncObjects(
-        objs: (ioBroker.SettableStateObject | ioBroker.SettableChannelObject | ioBroker.SettableDeviceObject)[]
+        objs: (ioBroker.SettableStateObject | ioBroker.SettableChannelObject | ioBroker.SettableDeviceObject)[],
     ): Promise<void> {
         for (const task of objs) {
             try {
@@ -2613,7 +2624,7 @@ class Hue extends utils.Adapter {
                     const _enum = await this.getForeignObjectAsync('enum.functions.color');
                     if (_enum?.common?.members?.indexOf(id) === -1) {
                         _enum.common.members.push(id);
-                        await this.setForeignObjectNotExists(_enum._id, _enum);
+                        await this.setForeignObjectNotExistsAsync(_enum._id, _enum);
                         if (!obj) {
                             await this.setForeignObjectAsync(id, task);
                         } else {
@@ -2658,7 +2669,7 @@ class Hue extends utils.Adapter {
                     await this.setForeignStateChangedAsync(
                         task.id.replace(/\s/g, '_'),
                         task.val && typeof task.val === 'object' ? JSON.stringify(task.val) : task.val,
-                        true
+                        true,
                     );
                 } catch (e: any) {
                     this.log.warn(`Error on syncing state of ${task.id.replace(/\\s/g, '_')}: ${e.message}`);
@@ -2712,7 +2723,7 @@ class Hue extends utils.Adapter {
                         noDevices--;
                         pollSensors.splice(
                             pollSensors.findIndex(item => item.id === pollSensor.id),
-                            1
+                            1,
                         );
                         // if recursive deletion is supported, we delete the object
                         if (this.supportsFeature && this.supportsFeature('ADAPTER_DEL_OBJECT_RECURSIVE')) {
@@ -2721,7 +2732,7 @@ class Hue extends utils.Adapter {
                                     this.config.useLegacyStructure
                                         ? `${config.config.name.replace(/[\s.]/g, '_')}.${sensorName}`
                                         : sensorName
-                                }`
+                                }`,
                             );
                             this.delObject(
                                 `${
@@ -2729,7 +2740,7 @@ class Hue extends utils.Adapter {
                                         ? `${config.config.name.replace(/[\s.]/g, '_')}.${sensorName}`
                                         : sensorName
                                 }`,
-                                { recursive: true }
+                                { recursive: true },
                             );
                         } else {
                             this.log.info(`Recursive deletion not supported by your js-controller, please delete \
@@ -2755,7 +2766,7 @@ class Hue extends utils.Adapter {
                     for (const [idB, stateB] of Object.entries(states)) {
                         values.push({
                             id: `${this.namespace}.${sensor.name}.${idB}`,
-                            val: stateB
+                            val: stateB,
                         });
                     }
                 }
@@ -2775,7 +2786,7 @@ class Hue extends utils.Adapter {
                         noDevices--;
                         pollLights.splice(
                             pollLights.findIndex(item => item.id === pollLight.id),
-                            1
+                            1,
                         );
                         // if recursive deletion is supported, we delete the object
                         if (this.supportsFeature && this.supportsFeature('ADAPTER_DEL_OBJECT_RECURSIVE')) {
@@ -2784,7 +2795,7 @@ class Hue extends utils.Adapter {
                                     this.config.useLegacyStructure
                                         ? `${config.config.name.replace(/[\s.]/g, '_')}.${lightName}`
                                         : lightName
-                                }`
+                                }`,
                             );
                             this.delObject(
                                 `${
@@ -2792,7 +2803,7 @@ class Hue extends utils.Adapter {
                                         ? `${config.config.name.replace(/[\s.]/g, '_')}.${lightName}`
                                         : lightName
                                 }`,
-                                { recursive: true }
+                                { recursive: true },
                             );
                         } else {
                             this.log.info(`Recursive deletion not supported by your js-controller, please delete \
@@ -2810,7 +2821,7 @@ class Hue extends utils.Adapter {
                     if (light.swupdate?.state) {
                         values.push({
                             id: `${this.namespace}.${light.name}.updateable`,
-                            val: light.swupdate.state
+                            val: light.swupdate.state,
                         });
                     }
 
@@ -2851,7 +2862,7 @@ class Hue extends utils.Adapter {
                         if (!isFinite(states.ct)) {
                             // invalid value we cannot determine the meant value
                             this.log.debug(
-                                `Cannot determine ct value of "${light.name}", received value "${states.ct}"`
+                                `Cannot determine ct value of "${light.name}", received value "${states.ct}"`,
                             );
                             delete states.ct;
                         }
@@ -2859,7 +2870,7 @@ class Hue extends utils.Adapter {
                     for (const stateB of Object.keys(states)) {
                         values.push({
                             id: `${this.namespace}.${light.name}.${stateB}`,
-                            val: states[stateB]
+                            val: states[stateB],
                         });
                     }
                 }
@@ -2890,7 +2901,7 @@ class Hue extends utils.Adapter {
                                             this.config.useLegacyStructure
                                                 ? `${config.config.name.replace(/[\s.]/g, '_')}.${pollGroup.name}`
                                                 : pollGroup.name
-                                        }`
+                                        }`,
                                     );
                                     this.delObject(
                                         `${
@@ -2898,7 +2909,7 @@ class Hue extends utils.Adapter {
                                                 ? `${config.config.name.replace(/[\s.]/g, '_')}.${pollGroup.name}`
                                                 : pollGroup.name
                                         }`,
-                                        { recursive: true }
+                                        { recursive: true },
                                     );
                                 } else {
                                     this.log
@@ -2912,7 +2923,7 @@ class Hue extends utils.Adapter {
 
                                 pollGroups.splice(
                                     pollGroups.findIndex(item => item.id === pollGroup.id),
-                                    1
+                                    1,
                                 );
                                 continue;
                             }
@@ -2953,7 +2964,7 @@ class Hue extends utils.Adapter {
                                 if (!isFinite(states.ct)) {
                                     // invalid value we cannot determine the meant value
                                     this.log.debug(
-                                        `Cannot determine ct value of "${groupName}", received value "${states.ct}"`
+                                        `Cannot determine ct value of "${groupName}", received value "${states.ct}"`,
                                     );
                                     delete states.ct;
                                 }
@@ -2971,20 +2982,20 @@ class Hue extends utils.Adapter {
                             for (const stateB of Object.keys(states)) {
                                 values.push({
                                     id: `${this.namespace}.${group.name}.${stateB}`,
-                                    val: states[stateB]
+                                    val: states[stateB],
                                 });
                             }
 
                             // set anyOn state
                             values.push({
                                 id: `${this.namespace}.${group.name}.anyOn`,
-                                val: group.state['any_on']
+                                val: group.state.any_on,
                             });
 
                             // set allOn state
                             values.push({
                                 id: `${this.namespace}.${group.name}.allOn`,
-                                val: group.state['all_on']
+                                val: group.state.all_on,
                             });
                         } else {
                             // poll the 0 - ALL group
@@ -3003,9 +3014,8 @@ class Hue extends utils.Adapter {
                     // for now we restart - TODO: split up connect and object creation function and call w/o restart
                     this.log.info('New devices detected - initializing restart');
                     return void this.restart();
-                } else {
-                    noDevices = noCurrentDevices;
                 }
+                noDevices = noCurrentDevices;
             }
         } catch (e: any) {
             await this.setStateChangedAsync('info.connection', false, true);

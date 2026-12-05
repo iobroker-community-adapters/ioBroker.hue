@@ -1,6 +1,7 @@
-import axios, { AxiosInstance } from 'axios';
+import type { AxiosInstance } from 'axios';
+import axios from 'axios';
 import https from 'node:https';
-import { Branded } from '../types';
+import type { Branded } from '../types';
 
 export type ActivationState = 'active' | 'inactive';
 export type SceneActivationState = 'activate' | 'deactivate';
@@ -94,12 +95,7 @@ export interface TamperData extends BaseData {
 }
 
 export type ResourceType =
-    | 'zigbee_connectivity'
-    | 'contact'
-    | 'tamper'
-    | 'device_power'
-    | 'device_software_update'
-    | 'room';
+    'zigbee_connectivity' | 'contact' | 'tamper' | 'device_power' | 'device_software_update' | 'room';
 
 export interface Resource {
     rid: HueUuid;
@@ -285,7 +281,7 @@ export class HueV2Client {
         this.user = props.user;
         this.baseUrl = `https://${props.address}:443/clip/v2`;
         this.restClient = axios.create({
-            httpsAgent: new https.Agent({ rejectUnauthorized: false })
+            httpsAgent: new https.Agent({ rejectUnauthorized: false }),
         });
     }
 
@@ -295,8 +291,8 @@ export class HueV2Client {
     async getDevices(): Promise<Response<DeviceData>> {
         const res = await this.restClient.get(`${this.baseUrl}/resource/device`, {
             headers: {
-                'hue-application-key': this.user
-            }
+                'hue-application-key': this.user,
+            },
         });
 
         return res.data;
@@ -308,8 +304,8 @@ export class HueV2Client {
     async getScenes(): Promise<Response<SceneData>> {
         const res = await this.restClient.get(`${this.baseUrl}/resource/scene`, {
             headers: {
-                'hue-application-key': this.user
-            }
+                'hue-application-key': this.user,
+            },
         });
 
         return res.data;
@@ -321,8 +317,8 @@ export class HueV2Client {
     async getBehaviorScripts(): Promise<Response<BehaviorScriptData>> {
         const res = await this.restClient.get(`${this.baseUrl}/resource/behavior_script`, {
             headers: {
-                'hue-application-key': this.user
-            }
+                'hue-application-key': this.user,
+            },
         });
 
         return res.data;
@@ -334,8 +330,8 @@ export class HueV2Client {
     async getContactSensors(): Promise<Response<ContactSensorData>> {
         const res = await this.restClient.get(`${this.baseUrl}/resource/contact`, {
             headers: {
-                'hue-application-key': this.user
-            }
+                'hue-application-key': this.user,
+            },
         });
 
         return res.data;
@@ -349,8 +345,8 @@ export class HueV2Client {
     async getDevice(uuid: HueUuid): Promise<Response<DeviceData>> {
         const res = await this.restClient.get(`${this.baseUrl}/resource/device/${uuid}`, {
             headers: {
-                'hue-application-key': this.user
-            }
+                'hue-application-key': this.user,
+            },
         });
 
         return res.data;
@@ -364,8 +360,8 @@ export class HueV2Client {
     async getDevicePower(uuid: HueUuid): Promise<Response<DevicePowerData>> {
         const res = await this.restClient.get(`${this.baseUrl}/resource/device_power/${uuid}`, {
             headers: {
-                'hue-application-key': this.user
-            }
+                'hue-application-key': this.user,
+            },
         });
 
         return res.data;
@@ -379,8 +375,8 @@ export class HueV2Client {
     async getTamperState(uuid: HueUuid): Promise<Response<TamperData>> {
         const res = await this.restClient.get(`${this.baseUrl}/resource/tamper/${uuid}`, {
             headers: {
-                'hue-application-key': this.user
-            }
+                'hue-application-key': this.user,
+            },
         });
 
         return res.data;
@@ -392,8 +388,8 @@ export class HueV2Client {
     async getSmartScenes(): Promise<Response<SmartSceneData>> {
         const res = await this.restClient.get(`${this.baseUrl}/resource/smart_scene`, {
             headers: {
-                'hue-application-key': this.user
-            }
+                'hue-application-key': this.user,
+            },
         });
 
         return res.data;
@@ -408,14 +404,14 @@ export class HueV2Client {
     private async setSmartSceneState(uuid: string, state: SceneActivationState): Promise<Response<Resource>> {
         const putData = {
             recall: {
-                action: state
-            }
+                action: state,
+            },
         };
 
         const res2 = await this.restClient.put(`${this.baseUrl}/resource/smart_scene/${uuid}`, putData, {
             headers: {
-                'hue-application-key': this.user
-            }
+                'hue-application-key': this.user,
+            },
         });
 
         return res2.data;
@@ -441,13 +437,14 @@ export class HueV2Client {
 
     /**
      * Get room for given uuid
+     *
      * @param uuid uuid of the room
      */
     async getRoom(uuid: string): Promise<Response<RoomData>> {
         const res = await this.restClient.get(`${this.baseUrl}/resource/room/${uuid}`, {
             headers: {
-                'hue-application-key': this.user
-            }
+                'hue-application-key': this.user,
+            },
         });
 
         return res.data;
@@ -455,13 +452,14 @@ export class HueV2Client {
 
     /**
      * Get zone for given uuid
+     *
      * @param uuid uuid of the zone
      */
     async getZone(uuid: string): Promise<Response<ZoneData>> {
         const res = await this.restClient.get(`${this.baseUrl}/resource/zone/${uuid}`, {
             headers: {
-                'hue-application-key': this.user
-            }
+                'hue-application-key': this.user,
+            },
         });
 
         return res.data;

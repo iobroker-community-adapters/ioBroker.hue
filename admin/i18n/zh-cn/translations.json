@@ -28,5 +28,6 @@
     "error finding bridge": "查错桥",
     "ignoreOsram": "忽略欧司朗",
     "link button not pressed": "未按下链接按钮",
-    "polling_warning": "注意：适配器在1秒钟内只能发送10条命令。"
+    "polling_warning": "注意：适配器在1秒钟内只能发送10条命令。",
+    "SSL": "SSL"
 }
