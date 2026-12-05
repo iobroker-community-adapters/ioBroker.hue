@@ -46,7 +46,7 @@ interface PollLight {
     name: string;
 }
 
-type ZigbeeConnectivityStatus = 'connected' | 'connectivity_issue';
+type ZigbeeConnectivityStatus = 'connected' | 'disconnected' | 'connectivity_issue' | 'unidirectional_incoming';
 type StreamingStatus = 'active' | 'inactive';
 type ScenceStatus = { active: 'static' | 'inactive' };
 type ButtonEventType = 'short_release' | 'initial_press' | 'repeat' | 'long_release';
@@ -74,7 +74,10 @@ interface BridgeUpdate {
         | 'contact'
         | 'tamper';
     /** if a type is motion */
-    motion?: { motion: boolean; motion_report: { changed: string; motion: boolean }; motion_valid: boolean };    /** if type entertainment_configuration */
+    motion?: { motion: boolean; motion_report: { changed: string; motion: boolean }; motion_valid: boolean };
+    /** For types motion, temperature and light_level: if the sensor is switched on (`config.on` in API v1) */
+    enabled?: boolean;
+    /** if type entertainment_configuration */
     active_streamer?: { rid: 'fa2b6425-206c-40b0-82bc-2fd85d5422d0'; rtype: 'auth_v1' };
     /** if type is contact */
     contact_report?: ContactReport;
@@ -1452,6 +1455,11 @@ class Hue extends utils.Adapter {
             return;
         }
 
+        if (update.type === 'zigbee_connectivity') {
+            await this.handleConnectivityUpdate(update);
+            return;
+        }
+
         if (!update.id_v1) {
             this.log.debug('Ignore push connection update, because property "id_v1" is missing');
             return;
@@ -1476,17 +1484,54 @@ class Hue extends utils.Adapter {
             return;
         }
 
-        if (update.type === 'zigbee_connectivity') {
-            // ignore for now
-            return;
-        }
-
         if (update.type === 'scene') {
             // ignore for now
             return;
         }
 
         this.log.warn(`Unknown update for type "${update.type}": ${JSON.stringify(update)}`);
+    }
+
+    /**
+     * Handle the zigbee connectivity of a device: sets `reachable` of all its lights and sensors
+     *
+     * @param update the update sent by bridge
+     */
+    async handleConnectivityUpdate(update: BridgeUpdate): Promise<void> {
+        if (typeof update.status !== 'string') {
+            return;
+        }
+        const reachable = update.status === 'connected';
+
+        // In API v1, one device can be several sensors (a motion sensor is presence, light level and temperature),
+        // but the update names only one of them. So collect the v1 ids of all resources of the device.
+        const idsV1 = new Set<string>();
+        if (update.id_v1) {
+            idsV1.add(update.id_v1);
+        }
+        const deviceId = update.owner?.rid;
+        if (deviceId) {
+            for (const resource of Object.values(this.UUIDs)) {
+                if ((resource?.id === deviceId || resource?.owner?.rid === deviceId) && resource.id_v1) {
+                    idsV1.add(resource.id_v1);
+                }
+            }
+        }
+
+        for (const idV1 of idsV1) {
+            // e.g. "/lights/36" or "/sensors/82": light and sensor ids are counted separately
+            const [, type, id] = idV1.split('/');
+            let channelName: string | undefined;
+            if (type === 'lights') {
+                channelName = this.getLightChannelById(parseInt(id));
+            } else if (type === 'sensors') {
+                channelName = pollSensors.find(sensor => sensor.id === id)?.name;
+            }
+
+            if (channelName) {
+                await this.setStateAsync(`${channelName}.reachable`, reachable, true);
+            }
+        }
     }
 
     /**
@@ -1497,6 +1542,11 @@ class Hue extends utils.Adapter {
      */
     async handleSensorUpdate(id: number, update: BridgeUpdate): Promise<void> {
         const channelName = this.getSensorChannelById(id);
+
+        // the sensor has been switched on or off, e.g. in the Hue app
+        if (typeof update.enabled === 'boolean') {
+            await this.setStateAsync(`${channelName}.on`, update.enabled, true);
+        }
 
         if (update.temperature?.temperature_valid) {
             await this.setStateAsync(`${channelName}.temperature`, update.temperature.temperature, true);

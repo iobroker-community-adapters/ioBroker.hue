@@ -74,6 +74,8 @@ when controlled. In some cases, it may be desirable to have a controllable `anyO
 	### __WORK IN PROGRESS__
 -->
 ### __WORK IN PROGRESS__
+- (micw421) `reachable` of lights and sensors is updated by the push connection now. For a motion sensor all three sensors are updated (#689, #933)
+- (micw421) `on` of motion, light level and temperature sensors follows switching them on or off in the Hue app now (#592, #934)
 - (@GermanBluefox) Errors while handling an update of the push connection are logged instead of being unhandled
 - (@GermanBluefox) Migrated to ESLint 9 and `@iobroker/eslint-config`, TypeScript 6 and the build script `tasks.ts` instead of gulp (#669)
 
