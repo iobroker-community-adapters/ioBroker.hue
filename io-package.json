@@ -1,9 +1,22 @@
 {
   "common": {
     "name": "hue",
-    "version": "3.18.0",
+    "version": "3.19.0",
     "tier": 2,
     "news": {
+      "3.19.0": {
+        "en": "Lights and sensors have the state `unreach` now (role `indicator.maintenance.unreach`, `true` = not reachable), so devices, iot, matter and other adapters using the type detector recognize the reachability. `reachable` stays as before",
+        "de": "Lichter und Sensoren haben jetzt den Status `unreach` (role `indicator.maintenance.unreach`, `true` = not reachable), sodass Geräte, IoT und andere Adapter mit Typmelder die Erreichbarkeit erkennen. „erreichbar“ bleibt wie zuvor",
+        "ru": "Светильники и датчики теперь находятся в состоянии «недоступны» (роль `indicator.maintenance.unreach`, `true` = недоступны), поэтому устройства, IoT, материя и другие адаптеры, использующие детектор типов, распознают достижимость. «достижимый» остается прежним",
+        "pt": "Luzes e sensores têm o estado `unreach` agora (role `indicator.maintenance.unreach`, `true` = not reachable), então dispositivos, IoT, matéria e outros adaptadores que usam o detector de tipos reconhecem o alcance. `alcançável` fica como antes",
+        "nl": "Lampen en sensoren hebben nu de status `unreach` (rol `indicator.maintenance.unreach`, `true` = niet bereikbaar), zodat apparaten, iot, materie en andere adapters die de typedetector gebruiken, de bereikbaarheid herkennen. `bereikbaar` blijft zoals voorheen",
+        "fr": "Les lumières et les capteurs ont désormais l'état « inaccessible » (role « indicator.maintenance.unreach », « true » = inaccessible), donc les appareils, l'IoT, la matière et les autres adaptateurs utilisant le détecteur de type reconnaissent l'accessibilité. « accessible » reste comme avant",
+        "it": "Le luci e i sensori ora hanno lo stato «unreach» (ruolo «indicator.maintenance.unreach», «true» = non raggiungibile), quindi dispositivi, iot, matter e altri adattatori riconoscono la raggiungibilità. `raggiungibile` è come prima",
+        "es": "Las luces y los sensores ahora tienen el estado «inalcanzable» (rol `indicador.maintenance.unreach`, `true` = no accesible), por lo que los dispositivos, IoT, materia y otros adaptadores que utilizan el detector de tipos reconocen la accesibilidad. `alcanzable' sigue como antes",
+        "pl": "Światła i czujniki mają teraz stan „nieosiągalny” (rola „indicator.mantenance.unreachance.unreach`, `true` = nieosiągalny), więc urządzenia, IoT, materia i inne adaptery wykorzystujące detektor typu rozpoznają osiągalność. „osiągalny” pozostaje jak poprzednio",
+        "uk": "Світильники та датчики тепер мають стан `undoach` (роль `indicator.maintenance e.unreach`, `true` = недосяжно), тому пристрої, iot, матерія та інші адаптери, що використовують детектор типу, розпізнають досяжність. `досяжний` залишається як раніше",
+        "zh-cn": "灯光和传感器的状态现在为 “未到达”（角色 “indicator.maintenance.unreach”，“true” = 无法访问），因此设备、物联网、物质和其他使用类型检测器的适配器可以识别可达性。`reachable`保持原样"
+      },
       "3.18.0": {
         "en": "Added the device manager: lights, rooms and zones and sensors with their controls (on, brightness, color temperature, identify, switching sensors on and off) and details. It is shown in the device manager of the admin and as tab \"Device manager\" in the instance settings\nAdapter requires admin >= 8.0.11 now\n`reachable` of lights and sensors is updated by the push connection now. For a motion sensor all three sensors are updated (#689, #933)\n`on` of motion, light level and temperature sensors follows switching them on or off in the Hue app now (#592, #934)\nErrors while handling an update of the push connection are logged instead of being unhandled\nMigrated to ESLint 9 and `@iobroker/eslint-config`, TypeScript 6 and the build script `tasks.ts` instead of gulp (#669)",
         "de": "Gerätemanager hinzugefügt: Lichter, Räume und Zonen und Sensoren (an, Helligkeit, Farbtemperatur, Erkennung, Sensoren ein- und ausschalten) und Details. Es wird im Admin und im Tab „Gerätemanager“ in den Instanzeinstellungen angezeigt\nAdapter benötigt jetzt Admin >= 8.0.11\nLichter und Sensoren sind jetzt per Push erreichbar. Alle drei Bewegungssensoren sind erneuert (#689, #933)\nNach dem An- und Ausschalten der Bewegungs-, Licht- und Temperatursensoren in der Hue App (#592, #934)\nFehler beim Update der Push-Verbindung werden protokolliert statt unbehandelt\nMigriert zu ESLint 9 und `@iobroker /eslint-config`, TypeScript 6 und Build-Skript `tasks.ts` statt gulp (#669)",

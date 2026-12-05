@@ -1,4 +1,10 @@
 # Older changes
+## 3.17.1 (2026-09-15)
+- (a-i-ks) fixed: ct object min/max being stricter than the adapter's supported color temperature range, causing "less than min"/"greater than max" warnings (closes #586)
+- (copilot) Adapter requires node.js >= 22 now
+- (copilot) Adapter requires admin >= 7.7.22 now
+- (copilot) Adapter requires js-controller >= 6.0.11 now
+
 ## 3.16.2 (2025-04-12)
 * (@foxriver76) do not try to use v2 functionality on legacy Hue bridges (closes #720)
 

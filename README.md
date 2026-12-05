@@ -73,7 +73,7 @@ when controlled. In some cases, it may be desirable to have a controllable `anyO
 	Placeholder for the next version (at the beginning of the line):
 	### __WORK IN PROGRESS__
 -->
-### __WORK IN PROGRESS__
+### 3.19.0 (2026-12-05)
 - (@GermanBluefox) Lights and sensors have the state `unreach` now (role `indicator.maintenance.unreach`, `true` = not reachable), so devices, iot, matter and other adapters using the type detector recognize the reachability. `reachable` stays as before
 
 ### 3.18.0 (2026-12-05)
@@ -93,12 +93,6 @@ when controlled. In some cases, it may be desirable to have a controllable `anyO
 
 ### 3.17.2 (2026-09-15)
 - (copilot) Fixed user creation not updating configuration field automatically- #776
-
-### 3.17.1 (2026-09-15)
-- (a-i-ks) fixed: ct object min/max being stricter than the adapter's supported color temperature range, causing "less than min"/"greater than max" warnings (closes #586)
-- (copilot) Adapter requires node.js >= 22 now
-- (copilot) Adapter requires admin >= 7.7.22 now
-- (copilot) Adapter requires js-controller >= 6.0.11 now
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 
