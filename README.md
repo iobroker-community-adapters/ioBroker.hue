@@ -73,7 +73,7 @@ when controlled. In some cases, it may be desirable to have a controllable `anyO
 	Placeholder for the next version (at the beginning of the line):
 	### __WORK IN PROGRESS__
 -->
-### __WORK IN PROGRESS__
+### 3.18.0 (2026-12-05)
 - (@GermanBluefox) Added the device manager: lights, rooms and zones and sensors with their controls (on, brightness, color temperature, identify, switching sensors on and off) and details. It is shown in the device manager of the admin and as tab "Device manager" in the instance settings
 - (@GermanBluefox) Adapter requires admin >= 8.0.11 now
 - (micw421) `reachable` of lights and sensors is updated by the push connection now. For a motion sensor all three sensors are updated (#689, #933)
@@ -96,9 +96,6 @@ when controlled. In some cases, it may be desirable to have a controllable `anyO
 - (copilot) Adapter requires node.js >= 22 now
 - (copilot) Adapter requires admin >= 7.7.22 now
 - (copilot) Adapter requires js-controller >= 6.0.11 now
-
-### 3.16.2 (2025-04-12)
-* (@foxriver76) do not try to use v2 functionality on legacy Hue bridges (closes #720)
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 
