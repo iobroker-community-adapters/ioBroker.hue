@@ -1339,6 +1339,7 @@ class Hue extends utils.Adapter {
             for (const stateA of Object.keys(result.state)) {
                 states[stateA] = result.state[stateA];
             }
+            tools.addUnreach(states);
 
             if (!this.config.ignoreOsram) {
                 if (states.reachable === false && states.bri !== undefined) {
@@ -1492,7 +1493,7 @@ class Hue extends utils.Adapter {
     }
 
     /**
-     * Handle the zigbee connectivity of a device: sets `reachable` of all its lights and sensors
+     * Handle the zigbee connectivity of a device: sets `reachable` and `unreach` of all its lights and sensors
      *
      * @param update the update sent by bridge
      */
@@ -1529,6 +1530,7 @@ class Hue extends utils.Adapter {
 
             if (channelName) {
                 await this.setStateAsync(`${channelName}.reachable`, reachable, true);
+                await this.setStateAsync(`${channelName}.unreach`, !reachable, true);
             }
         }
     }
@@ -1888,6 +1890,7 @@ class Hue extends utils.Adapter {
                 pollSensors.push({ id: sid, name: channelName.replace(/\s/g, '_'), sname: sensorName });
 
                 const sensorCopy = { ...sensor.state, ...sensor.config };
+                tools.addUnreach(sensorCopy);
                 for (const state of Object.keys(sensorCopy)) {
                     const objId = `${channelName}.${state}`;
 
@@ -1918,6 +1921,11 @@ class Hue extends utils.Adapter {
                             lobj.common.type = 'boolean';
                             lobj.common.write = false;
                             lobj.common.role = 'indicator.reachable';
+                            break;
+                        case 'unreach':
+                            lobj.common.type = 'boolean';
+                            lobj.common.write = false;
+                            lobj.common.role = 'indicator.maintenance.unreach';
                             break;
                         case 'buttonevent':
                             lobj.common.type = 'number';
@@ -2092,6 +2100,8 @@ class Hue extends utils.Adapter {
                 objs.push(lobj);
             }
 
+            tools.addUnreach(light.state);
+
             for (const state of Object.keys(light.state)) {
                 let value = light.state[state];
                 const objId = `${channelName}.${state}`;
@@ -2193,6 +2203,11 @@ class Hue extends utils.Adapter {
                         lobj.common.type = 'boolean';
                         lobj.common.write = false;
                         lobj.common.role = 'indicator.reachable';
+                        break;
+                    case 'unreach':
+                        lobj.common.type = 'boolean';
+                        lobj.common.write = false;
+                        lobj.common.role = 'indicator.maintenance.unreach';
                         break;
                     case 'r':
                         lobj.common.type = 'number';
@@ -2808,6 +2823,7 @@ class Hue extends utils.Adapter {
                     for (const stateA of Object.keys(sensorStates)) {
                         states[stateA] = sensorStates[stateA];
                     }
+                    tools.addUnreach(states);
 
                     if (states.temperature !== undefined) {
                         states.temperature = this.convertTemperature(states.temperature);
@@ -2877,6 +2893,7 @@ class Hue extends utils.Adapter {
                     for (const stateA of Object.keys(light.state)) {
                         states[stateA] = light.state[stateA];
                     }
+                    tools.addUnreach(states);
 
                     if (!this.config.ignoreOsram) {
                         if (states.reachable === false && states.bri !== undefined) {

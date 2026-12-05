@@ -73,6 +73,9 @@ when controlled. In some cases, it may be desirable to have a controllable `anyO
 	Placeholder for the next version (at the beginning of the line):
 	### __WORK IN PROGRESS__
 -->
+### __WORK IN PROGRESS__
+- (@GermanBluefox) Lights and sensors have the state `unreach` now (role `indicator.maintenance.unreach`, `true` = not reachable), so devices, iot, matter and other adapters using the type detector recognize the reachability. `reachable` stays as before
+
 ### 3.18.0 (2026-12-05)
 - (@GermanBluefox) Added the device manager: lights, rooms and zones and sensors with their controls (on, brightness, color temperature, identify, switching sensors on and off) and details. It is shown in the device manager of the admin and as tab "Device manager" in the instance settings
 - (@GermanBluefox) Adapter requires admin >= 8.0.11 now

@@ -18,3 +18,16 @@ export function getName(name: ioBroker.StringOrTranslated | undefined): string {
     }
     return name || '';
 }
+
+/**
+ * Adds `unreach`, the inverse of `reachable`, to the states of a light or sensor.
+ * The type detector (devices, iot, matter, ...) recognizes the reachability of a device only by
+ * `UNREACH` (role `indicator.maintenance.unreach`, true = not reachable). `reachable` stays for scripts and views.
+ *
+ * @param states the states of a light or sensor, by their name
+ */
+export function addUnreach(states: Record<string, any>): void {
+    if (typeof states.reachable === 'boolean') {
+        states.unreach = !states.reachable;
+    }
+}
