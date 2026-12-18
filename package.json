@@ -45,7 +45,7 @@
     "@iobroker/types": "^7.2.5",
     "@peter-murray/hue-bridge-model": "^2.1.1",
     "@tsconfig/node22": "^22.0.8",
-    "@types/node": "^22.20.7",
+    "@types/node": "^22.20.8",
     "ts-node": "^10.9.2",
     "typescript": "~6.0.3"
   },
