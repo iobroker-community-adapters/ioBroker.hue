@@ -73,6 +73,9 @@ when controlled. In some cases, it may be desirable to have a controllable `anyO
 	Placeholder for the next version (at the beginning of the line):
 	### __WORK IN PROGRESS__
 -->
+### **WORK IN PROGRESS**
+- (@GermanBluefox) Fixed ct max of group objects being lower than values reported by the bridge (#972)
+
 ### 3.19.0 (2026-12-05)
 - (@GermanBluefox) Lights and sensors have the state `unreach` now (role `indicator.maintenance.unreach`, `true` = not reachable), so devices, iot, matter and other adapters using the type detector recognize the reachability. `reachable` stays as before
 
