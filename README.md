@@ -73,7 +73,7 @@ when controlled. In some cases, it may be desirable to have a controllable `anyO
 	Placeholder for the next version (at the beginning of the line):
 	### __WORK IN PROGRESS__
 -->
-### **WORK IN PROGRESS**
+### 3.19.1 (2026-12-19)
 - (@GermanBluefox) Fixed ct max of group objects being lower than values reported by the bridge (#972)
 
 ### 3.19.0 (2026-12-05)
@@ -93,9 +93,6 @@ when controlled. In some cases, it may be desirable to have a controllable `anyO
 
 ### 3.17.4 (2026-09-15))
 - (mcm1957) support to install from GitHub has been dropped
-
-### 3.17.2 (2026-09-15)
-- (copilot) Fixed user creation not updating configuration field automatically- #776
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 

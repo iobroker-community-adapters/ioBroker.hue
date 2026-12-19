@@ -1,4 +1,7 @@
 # Older changes
+## 3.17.2 (2026-09-15)
+- (copilot) Fixed user creation not updating configuration field automatically- #776
+
 ## 3.17.1 (2026-09-15)
 - (a-i-ks) fixed: ct object min/max being stricter than the adapter's supported color temperature range, causing "less than min"/"greater than max" warnings (closes #586)
 - (copilot) Adapter requires node.js >= 22 now

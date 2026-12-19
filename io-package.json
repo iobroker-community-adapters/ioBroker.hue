@@ -1,9 +1,22 @@
 {
   "common": {
     "name": "hue",
-    "version": "3.19.0",
+    "version": "3.19.1",
     "tier": 2,
     "news": {
+      "3.19.1": {
+        "en": "Fixed ct max of group objects being lower than values reported by the bridge (#972)",
+        "de": "Ct-Max von Gruppenobjekten unter den von der Bridge gemeldeten Werten behoben (#972)",
+        "ru": "Фиксированное максимальное значение ct для групповых объектов, которое меньше значений, сообщаемых мостом (#972)",
+        "pt": "O ct max fixo de objetos do grupo era menor do que o relatado pela ponte (#972)",
+        "nl": "Vaste ct-max van groepsobjecten die lager zijn dan de waarden die door de bridge zijn gerapporteerd (#972)",
+        "fr": "Ct max fixe des objets du groupe inférieur aux valeurs indiquées par le pont (#972)",
+        "it": "Ct max fisso degli oggetti del gruppo inferiore ai valori del bridge (#972)",
+        "es": "El CT max fijo de los objetos del grupo es inferior a los valores indicados por el puente (#972)",
+        "pl": "Naprawiono ct max obiektów grupowych niższych niż wartości zgłaszane przez most (#972)",
+        "uk": "Виправлений ct max групових об'єктів нижчий за значення, про які повідомляє міст (#972)",
+        "zh-cn": "修复了群组物体的ct最大值低于桥梁报告的值的问题 (#972)"
+      },
       "3.19.0": {
         "en": "Lights and sensors have the state `unreach` now (role `indicator.maintenance.unreach`, `true` = not reachable), so devices, iot, matter and other adapters using the type detector recognize the reachability. `reachable` stays as before",
         "de": "Lichter und Sensoren haben jetzt den Status `unreach` (role `indicator.maintenance.unreach`, `true` = not reachable), sodass Geräte, IoT und andere Adapter mit Typmelder die Erreichbarkeit erkennen. „erreichbar“ bleibt wie zuvor",
@@ -81,19 +94,6 @@
         "pl": "ustala, czy nie ma raportu o utworzeniu państwa",
         "uk": "фіксувати, якщо звіт не присутній на державному творі",
         "zh-cn": "如果没有关于国家创建的篡改报告, 则修复"
-      },
-      "3.16.0": {
-        "en": "added tamper states for contact sensors",
-        "de": "zusätzliche verstärkerzustände für kontaktsensoren",
-        "ru": "добавлены состояния подделки для контактных датчиков",
-        "pt": "estados do tamper adicionados para sensores de contato",
-        "nl": "toegevoegd knoeitoestanden voor contactsensoren",
-        "fr": "des états d'altération supplémentaires pour les capteurs de contact",
-        "it": "stati di manomissione aggiunti per sensori di contatto",
-        "es": "estados de tamper agregados para sensores de contacto",
-        "pl": "dodane stany manipulacji czujników kontaktowych",
-        "uk": "додано стани тампера для контактних датчиків",
-        "zh-cn": "接触传感器添加的篡改状态"
       }
     },
     "titleLang": {
