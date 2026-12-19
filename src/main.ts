@@ -28,7 +28,7 @@ import type {
     ZoneData,
 } from './lib/v2/v2-client';
 import { HueV2Client } from './lib/v2/v2-client';
-import { MAX_CT, MIN_CT, SOFTWARE_SENSORS, SUPPORTED_SENSORS } from './lib/constants';
+import { GROUP_CT_MAX, GROUP_CT_MIN, MAX_CT, MIN_CT, SOFTWARE_SENSORS, SUPPORTED_SENSORS } from './lib/constants';
 import HueDeviceManagement from './lib/deviceManagement';
 
 interface PollSensor {
@@ -2424,8 +2424,9 @@ class Hue extends utils.Adapter {
                             gobj.common.type = 'number';
                             gobj.common.role = 'level.color.temperature';
                             gobj.common.unit = '°K';
-                            gobj.common.min = 1802; // normally 500 (2000) but some groups have smaller values due to third pary lights and we cannot get min via api for groups
-                            gobj.common.max = 6536; // 153
+                            // we cannot get min/max via api for groups, so use a range covering all values reported by the bridge
+                            gobj.common.min = Math.min(GROUP_CT_MIN, MIN_CT);
+                            gobj.common.max = Math.max(GROUP_CT_MAX, MAX_CT);
                             group.action[action] = hueHelper.miredToKelvin(group.action[action]);
                             if (!isFinite(group.action[action])) {
                                 // issue #234
