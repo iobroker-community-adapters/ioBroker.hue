@@ -1103,12 +1103,14 @@ class Hue extends utils.Adapter {
         }
 
         blockedIds[id] = true;
+        let sentToBridge = false;
 
         if (!this.config.ignoreGroups && /(LightGroup)|(Room)|(Zone)|(Entertainment)/g.test(channelObj.common.role)) {
             // log final changes / states
             this.log.debug(`final lightState for ${tools.getName(channelObj.common.name)}:${JSON.stringify(finalLS)}`);
             try {
                 await this.api.groups.setGroupState(groupIds[id], lightState);
+                sentToBridge = true;
                 await this.delay(this.GROUP_UPDATE_DELAY_MS);
                 await this.updateGroupState({
                     id: groupIds[id],
@@ -1130,6 +1132,7 @@ class Hue extends utils.Adapter {
                 lightState.on(finalLS.on);
                 try {
                     await this.api.lights.setLightState(channelIds[id], lightState);
+                    sentToBridge = true;
                     await this.updateLightState({
                         id: channelIds[id],
                         name: channelObj._id.substring(this.namespace.length + 1),
@@ -1149,6 +1152,7 @@ class Hue extends utils.Adapter {
 
             try {
                 await this.api.lights.setLightState(channelIds[id], lightState);
+                sentToBridge = true;
                 await this.updateLightState({
                     id: channelIds[id],
                     name: channelObj._id.substring(this.namespace.length + 1),
@@ -1157,6 +1161,11 @@ class Hue extends utils.Adapter {
             } catch (e: any) {
                 this.log.error(`Could not set LightState of ${tools.getName(channelObj.common.name)}: ${e.message}`);
             }
+        }
+
+        // acknowledge the command after it was successfully sent to the bridge
+        if (sentToBridge && dp === 'command') {
+            await this.setForeignStateAsync(`${fullIdBase}command`, state.val, true);
         }
     }
 

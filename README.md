@@ -73,6 +73,9 @@ when controlled. In some cases, it may be desirable to have a controllable `anyO
 	Placeholder for the next version (at the beginning of the line):
 	### __WORK IN PROGRESS__
 -->
+### __WORK IN PROGRESS__
+- (@GermanBluefox) The `command` state is acknowledged after it was sent to the bridge (#975)
+
 ### 3.19.1 (2026-12-19)
 - (@GermanBluefox) Fixed ct max of group objects being lower than values reported by the bridge (#972)
 
