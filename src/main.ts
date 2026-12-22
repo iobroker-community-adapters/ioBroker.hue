@@ -134,6 +134,8 @@ const pollLights: PollLight[] = [];
 const pollSensors: PollSensor[] = [];
 /** Existing groups on API */
 const pollGroups: PollLight[] = [];
+/** ioBroker channels which have an `updateable` state */
+const updateableChannels = new Set<string>();
 
 let noDevices: number;
 
@@ -1761,6 +1763,65 @@ class Hue extends utils.Adapter {
     }
 
     /**
+     * Create the `updateable` state object for a light or sensor
+     *
+     * @param channelName ioBroker channel name
+     * @param id id of the light or sensor in Hue
+     * @param swUpdateState value of `swupdate.state` sent by bridge
+     */
+    getUpdateableObject(channelName: string, id: string, swUpdateState: string): ioBroker.SettableStateObject {
+        const objId = `${channelName}.updateable`;
+
+        return {
+            _id: `${this.namespace}.${objId.replace(/\s/g, '_')}`,
+            type: 'state',
+            common: {
+                name: objId,
+                read: true,
+                write: false,
+                type: 'string',
+                role: 'indicator.update',
+                def: swUpdateState,
+            },
+            native: {
+                id,
+            },
+        };
+    }
+
+    /**
+     * Add the `updateable` value of a polled light or sensor, creates the state if it does not exist yet
+     *
+     * @param values list of values to sync
+     * @param channelName ioBroker channel name
+     * @param id id of the light or sensor in Hue
+     * @param swupdate the `swupdate` object sent by bridge
+     */
+    async addUpdateableValue(
+        values: { id: string; val: any }[],
+        channelName: string,
+        id: string,
+        swupdate?: { state?: string },
+    ): Promise<void> {
+        if (!swupdate?.state) {
+            return;
+        }
+
+        if (!updateableChannels.has(channelName)) {
+            const obj = this.getUpdateableObject(channelName, id, swupdate.state);
+            try {
+                await this.extendForeignObjectAsync(obj._id!, obj);
+            } catch (e: any) {
+                this.log.warn(`Could not create ${obj._id}: ${e.message}`);
+                return;
+            }
+            updateableChannels.add(channelName);
+        }
+
+        values.push({ id: `${this.namespace}.${channelName}.updateable`, val: swupdate.state });
+    }
+
+    /**
      * Get ioBroker channel name by sensor id
      *
      * @param id the sensor id
@@ -1897,6 +1958,12 @@ class Hue extends utils.Adapter {
                 const sensorName = sensor.name.replace(/[\s.]/g, '');
 
                 pollSensors.push({ id: sid, name: channelName.replace(/\s/g, '_'), sname: sensorName });
+
+                // Create swUpdate state for every sensor, which provides it
+                if (sensor.swupdate && sensor.swupdate.state) {
+                    objs.push(this.getUpdateableObject(channelName, sid, sensor.swupdate.state));
+                    updateableChannels.add(channelName.replace(/\s/g, '_'));
+                }
 
                 const sensorCopy = { ...sensor.state, ...sensor.config };
                 tools.addUnreach(sensorCopy);
@@ -2089,24 +2156,8 @@ class Hue extends utils.Adapter {
 
             // Create swUpdate state for every light
             if (light.swupdate && light.swupdate.state) {
-                const objId = `${channelName}.updateable`;
-
-                const lobj: ioBroker.SettableStateObject = {
-                    _id: `${this.namespace}.${objId.replace(/\s/g, '_')}`,
-                    type: 'state',
-                    common: {
-                        name: objId,
-                        read: true,
-                        write: false,
-                        type: 'string',
-                        role: 'indicator.update',
-                        def: light.swupdate.state,
-                    },
-                    native: {
-                        id: lid,
-                    },
-                };
-                objs.push(lobj);
+                objs.push(this.getUpdateableObject(channelName, lid, light.swupdate.state));
+                updateableChannels.add(channelName.replace(/\s/g, '_'));
             }
 
             tools.addUnreach(light.state);
@@ -2829,6 +2880,8 @@ class Hue extends utils.Adapter {
 
                     sensor.name = sensorName;
 
+                    await this.addUpdateableValue(values, sensor.name, pollSensor.id, sensor.swupdate);
+
                     const sensorStates = { ...sensor.config, ...sensor.state };
                     for (const stateA of Object.keys(sensorStates)) {
                         states[stateA] = sensorStates[stateA];
@@ -2893,12 +2946,7 @@ class Hue extends utils.Adapter {
 
                     light.name = lightName;
 
-                    if (light.swupdate?.state) {
-                        values.push({
-                            id: `${this.namespace}.${light.name}.updateable`,
-                            val: light.swupdate.state,
-                        });
-                    }
+                    await this.addUpdateableValue(values, light.name, pollLight.id, light.swupdate);
 
                     for (const stateA of Object.keys(light.state)) {
                         states[stateA] = light.state[stateA];
