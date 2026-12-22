@@ -1,4 +1,7 @@
 # Older changes
+## 3.17.4 (2026-09-15))
+- (mcm1957) support to install from GitHub has been dropped
+
 ## 3.17.2 (2026-09-15)
 - (copilot) Fixed user creation not updating configuration field automatically- #776
 

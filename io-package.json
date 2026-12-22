@@ -1,9 +1,22 @@
 {
   "common": {
     "name": "hue",
-    "version": "3.19.1",
+    "version": "3.19.2",
     "tier": 2,
     "news": {
+      "3.19.2": {
+        "en": "The `command` state is acknowledged after it was sent to the bridge (#975)",
+        "de": "Der Befehlsstatus wird nach dem Senden an die Brücke bestätigt (#975)",
+        "ru": "Состояние «командование» подтверждается после его отправки на мост (#975)",
+        "pt": "O estado do `comando` é reconhecido após o envio à ponte (#975)",
+        "nl": "De toestand van het `commando` wordt erkend nadat deze naar de brug is gestuurd (#975)",
+        "fr": "L'état de la « commande » est accusé de réception après son envoi au pont (#975)",
+        "it": "Lo stato «comando» è riconosciuto dopo l'invio al bridge (#975)",
+        "es": "El estado de «comando» se confirma después de enviarlo al puente (#975)",
+        "pl": "Stan „polecenia” jest uznawany po wysłaniu go na most (#975)",
+        "uk": "Стан `команду` визнається після відправки на міст (#975)",
+        "zh-cn": "“命令” 状态在发送到网桥后得到确认 (#975)"
+      },
       "3.19.1": {
         "en": "Fixed ct max of group objects being lower than values reported by the bridge (#972)",
         "de": "Ct-Max von Gruppenobjekten unter den von der Bridge gemeldeten Werten behoben (#972)",
@@ -81,19 +94,6 @@
         "pl": "nie próbuj używać funkcji v2 na dziedzictwie Mosty odcieniowe (zamyka # 720)",
         "uk": "не намагайтеся використовувати функцію v2 на Legacy Хати міст (закривається #720)",
         "zh-cn": "不尝试在遗留物上使用 v2 功能 彩色桥梁( 关闭 # 720)"
-      },
-      "3.16.1": {
-        "en": "fix if no tamper report is present on state creation",
-        "de": "fix, wenn kein manipulationsbericht vorhanden ist",
-        "ru": "исправить, если нет отчета о фальсификации о создании государства",
-        "pt": "corrigir se nenhum relatório do tamper está presente na criação do estado",
-        "nl": "vast te stellen als er geen manipulatierapport aanwezig is bij het aanmaken van de staat",
-        "fr": "corriger si aucun rapport d'altération n'est présent sur la création de l'état",
-        "it": "risolvere se nessun rapporto di manomissione è presente sulla creazione di stato",
-        "es": "arreglar si no hay informe de manipulación está presente en la creación del estado",
-        "pl": "ustala, czy nie ma raportu o utworzeniu państwa",
-        "uk": "фіксувати, якщо звіт не присутній на державному творі",
-        "zh-cn": "如果没有关于国家创建的篡改报告, 则修复"
       }
     },
     "titleLang": {
