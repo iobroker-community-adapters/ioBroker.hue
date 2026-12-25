@@ -1405,7 +1405,35 @@ class Hue extends utils.Adapter {
         this.pushClient.addEventListener('open', async () => {
             this.log.info('Push connection established');
             try {
-                this.UUIDs = await this.pushClient.uuids();
+                this.UUIDs = await this.pushClient.resources((resources: string): Record<string, any> | Error => {
+                    try {
+                        const parsed = JSON.parse(resources);
+                        if (!Array.isArray(parsed?.data)) {
+                            return new Error('Invalid resources response: data is not an array');
+                        }
+                        if (parsed.data.length === 0 && Array.isArray(parsed.errors) && parsed.errors.length > 0) {
+                            const desc = parsed.errors
+                                .map((err: any) => err?.description)
+                                .filter(Boolean)
+                                .join('; ');
+                            return new Error(`Hue Bridge returned errors: ${desc || 'unknown error'}`);
+                        }
+                        const uuids: Record<string, any> = {};
+                        for (const resource of parsed.data) {
+                            if (
+                                resource &&
+                                typeof resource.id === 'string' &&
+                                resource.id.length > 0 &&
+                                resource.id !== '__proto__'
+                            ) {
+                                uuids[resource.id] = resource;
+                            }
+                        }
+                        return uuids;
+                    } catch (e: any) {
+                        return e instanceof Error ? e : new Error(String(e));
+                    }
+                });
             } catch (e: any) {
                 this.log.error(`Could not get UUIDs: ${e.message}`);
             }
