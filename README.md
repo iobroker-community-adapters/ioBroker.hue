@@ -73,6 +73,9 @@ when controlled. In some cases, it may be desirable to have a controllable `anyO
 	Placeholder for the next version (at the beginning of the line):
 	### __WORK IN PROGRESS__
 -->
+### **WORK IN PROGRESS**
+- (@GermanBluefox) Sensors and switches have the state `updateable` (role `indicator.update`) now if the bridge returns `swupdate` for them (#974)
+
 ### 3.19.2 (2026-12-22)
 - (@GermanBluefox) The `command` state is acknowledged after it was sent to the bridge (#975)
 
