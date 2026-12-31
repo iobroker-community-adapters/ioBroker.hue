@@ -109,6 +109,6 @@ when controlled. In some cases, it may be desirable to have a controllable `anyO
 Apache 2.0, see [LICENSE](LICENSE)
 
 
-Copyright (c) 2026 iobroker-community-adapters <iobroker-community-adapters@gmx.de>  
+Copyright (c) 2026-2027 iobroker-community-adapters <iobroker-community-adapters@gmx.de>  
 Copyright (c) 2017-2025 Bluefox <dogafox@gmail.com>  
 Copyright (c) 2014-2016 hobbyquaker
