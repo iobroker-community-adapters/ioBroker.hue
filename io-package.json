@@ -6,16 +6,16 @@
     "news": {
       "3.19.2": {
         "en": "The `command` state is acknowledged after it was sent to the bridge (#975)",
-        "de": "Der Befehlsstatus wird nach dem Senden an die Brücke bestätigt (#975)",
-        "ru": "Состояние «командование» подтверждается после его отправки на мост (#975)",
-        "pt": "O estado do `comando` é reconhecido após o envio à ponte (#975)",
-        "nl": "De toestand van het `commando` wordt erkend nadat deze naar de brug is gestuurd (#975)",
-        "fr": "L'état de la « commande » est accusé de réception après son envoi au pont (#975)",
-        "it": "Lo stato «comando» è riconosciuto dopo l'invio al bridge (#975)",
-        "es": "El estado de «comando» se confirma después de enviarlo al puente (#975)",
-        "pl": "Stan „polecenia” jest uznawany po wysłaniu go na most (#975)",
-        "uk": "Стан `команду` визнається після відправки на міст (#975)",
-        "zh-cn": "“命令” 状态在发送到网桥后得到确认 (#975)"
+        "de": "Der Zustand `command` wird nach dem Senden an die Bridge bestätigt (#975)",
+        "ru": "Состояние `command` подтверждается после отправки на мост (#975)",
+        "pt": "O estado `command` é confirmado após ser enviado à ponte (#975)",
+        "nl": "De toestand `command` wordt bevestigd nadat deze naar de bridge is verzonden (#975)",
+        "fr": "L'état `command` est confirmé après son envoi au bridge (#975)",
+        "it": "Lo stato `command` viene confermato dopo l'invio al bridge (#975)",
+        "es": "El estado `command` se confirma después de enviarse al puente (#975)",
+        "pl": "Stan `command` jest potwierdzany po wysłaniu do mostka (#975)",
+        "uk": "Стан `command` підтверджується після надсилання на міст (#975)",
+        "zh-cn": "`command` 状态在发送到桥接器后被确认 (#975)"
       },
       "3.19.1": {
         "en": "Fixed ct max of group objects being lower than values reported by the bridge (#972)",
@@ -106,21 +106,21 @@
       "it": "Philips Hue Bridge",
       "es": "Philips Hue Bridge",
       "pl": "Philips Hue Bridge",
-      "zh-cn": "飞利浦 Hue 桥",
+      "zh-cn": "飞利浦 Hue 桥接器",
       "uk": "Philips Hue Bridge"
     },
     "desc": {
-      "en": "Connects Philips Hue LED Bulbs, Friends of Hue LED Lamps and Stripes and other SmartLink capable Devices (LivingWhites, some LivingColors) via Philips Hue Bridges with ioBroker",
-      "de": "Verbinden Sie Philips Hue LED Birnen, Friends of Hue LED Lampen und Streifen und andere SmartLink fähige Geräte (LivingWhites, einige LivingColors) über Philips Hue Bridges mit ioBroker",
-      "ru": "Соединяет светодиодные лампы Philips Hue, светодиодные лампы и ленты Friends of Hue и другие устройства, поддерживающие SmartLink (LivingWhites, некоторые LivingColors) через Philips Hue Bridges",
-      "pt": "Conecta Lâmpadas LED Philips Hue, Lâmpadas LED e Listras Friends of Hue e outros Dispositivos com capacidade para SmartLink (LivingWhites, alguns LivingColors) via Philips Hue Bridges com ioBroker",
-      "nl": "Verbindt Philips Hue LED-lampen, Friends of Hue LED-lampen en -stroken en andere SmartLink-compatibele apparaten (LivingWhites, sommige LivingColors) via Philips Hue Bridges met ioBroker",
-      "fr": "Permet de connecter les ampoules LED Philips Hue, les lampes et les bandes LED Friends of Hue et d'autres périphériques compatibles SmartLink (LivingWhites, certains LivingColors) via Philips Hue Bridges avec ioBroker",
-      "it": "Collega lampadine LED Philips Hue, lampade e strisce LED Friends of Hue e altri dispositivi compatibili SmartLink (LivingWhite, alcuni LivingColors) tramite Philips Hue Bridges con ioBroker",
-      "es": "Conecta bombillas LED Philips Hue, lámparas y rayas LED Friends of Hue y otros dispositivos compatibles con SmartLink (LivingWhites, algunos LivingColors) a través de Philips Hue Bridges con ioBroker",
-      "pl": "Łączy żarówki Philips Hue LED, lampy i paski Friends of Hue oraz inne urządzenia z funkcją SmartLink (LivingWhites, niektóre kolory LivingColors) za pośrednictwem Philips Hue Bridges z ioBroker",
-      "zh-cn": "通过飞利浦 Hue 桥接器与 ioBroker 连接飞利浦 Hue LED 灯泡、Hue LED 灯和条纹之友以及其他支持 SmartLink 的设备（LivingWhites、一些 LivingColors）",
-      "uk": "Підключає світлодіодні лампи Philips Hue, світлодіодні лампи та смуги Friends of Hue та інші пристрої, що підтримують SmartLink (LivingWhites, деякі LivingColors) через мости Philips Hue з ioBroker"
+      "en": "Connects Philips Hue LED bulbs, Friends of Hue LED lamps and strips and other SmartLink capable devices (LivingWhites, some LivingColors) via Philips Hue bridges with ioBroker",
+      "de": "Verbindet Philips Hue LED-Lampen, Friends of Hue LED-Leuchten und -Streifen sowie andere SmartLink-fähige Geräte (LivingWhites, einige LivingColors) über Philips Hue Bridges mit ioBroker",
+      "ru": "Подключает к ioBroker светодиодные лампы Philips Hue, светодиодные светильники и ленты Friends of Hue и другие устройства с поддержкой SmartLink (LivingWhites, некоторые LivingColors) через мосты Philips Hue",
+      "pt": "Conecta lâmpadas LED Philips Hue, luminárias e fitas LED Friends of Hue e outros dispositivos compatíveis com SmartLink (LivingWhites, alguns LivingColors) ao ioBroker por meio de pontes Philips Hue",
+      "nl": "Verbindt Philips Hue-ledlampen, Friends of Hue-ledlampen en -strips en andere SmartLink-compatibele apparaten (LivingWhites, sommige LivingColors) via Philips Hue-bridges met ioBroker",
+      "fr": "Connecte à ioBroker les ampoules LED Philips Hue, les luminaires et rubans LED Friends of Hue et d'autres appareils compatibles SmartLink (LivingWhites, certains LivingColors) via les bridges Philips Hue",
+      "it": "Collega a ioBroker lampadine LED Philips Hue, lampade e strisce LED Friends of Hue e altri dispositivi compatibili con SmartLink (LivingWhites, alcuni LivingColors) tramite i bridge Philips Hue",
+      "es": "Conecta a ioBroker bombillas LED Philips Hue, lámparas y tiras LED Friends of Hue y otros dispositivos compatibles con SmartLink (LivingWhites, algunos LivingColors) a través de puentes Philips Hue",
+      "pl": "Łączy z ioBroker żarówki LED Philips Hue, lampy i taśmy LED Friends of Hue oraz inne urządzenia obsługujące SmartLink (LivingWhites, niektóre LivingColors) za pośrednictwem mostków Philips Hue",
+      "zh-cn": "通过飞利浦 Hue 桥接器将飞利浦 Hue LED 灯泡、Friends of Hue LED 灯具和灯带以及其他支持 SmartLink 的设备（LivingWhites、部分 LivingColors）连接到 ioBroker",
+      "uk": "Підключає до ioBroker світлодіодні лампи Philips Hue, світлодіодні світильники та стрічки Friends of Hue та інші пристрої з підтримкою SmartLink (LivingWhites, деякі LivingColors) через мости Philips Hue"
     },
     "authors": [
       "hobbyquaker <hq@ccu.io>",
